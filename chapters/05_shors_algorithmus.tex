@@ -1,14 +1,387 @@
 % !TeX root = ../main-german.tex
 \chapter{Shors Algorithmus}
 \section{Quantencomputer}
-%%% ===============================================================================
+Wang und Nielsen
 
 Have a short chapter introduction that recalls what you already achieved in \zcref{sec:problem1} and explain the second research problem of your thesis.
 The problem has to show up in the introduction in \zcref{sec:introduction:research-question} already.
 etc.
-\section{Shors Algorithmus auf ECC}
-Nach Zalka, Proos und Zalka braucht ein Quantencomputer $\mathcal{O}(n)$ Qubits und $\mathcal{O}(n^3)$ Toffoli-Gatter, wobei $n$ die Bitlänge darstellt.\cite[S.2]{Huang25} \textbf{Nocha us Proos und Zalka rausziehen}
+$\lvert psi\rangle $ repräsentiert einen Spaltenvektor im komplexen (endlichen) Hilbertraum $V$ der Dimension $N$. Es wird hierfür eine orthonormale Basis von $V$ verwendet $B=\{\lvert 0\rangle, \lvert 1\rangle,\dots \mid N-1\rangle\}$. Jede lineare Operation $A$ im Raum $V$ kann in der Basis $B$ in der Form $A=\sum_{i}^{N}a_{i}\mid i \rangle$ (Eventuell noch konjugiert definieren). Die Veränderung eines geschlossenen QUantensystem können mit einer unitären Transformation beschrieben werden, sodass $\lvert \psi\rangle = U\lvert \psi'\rangle$. Es können verschiedene Zustände miteinander kombiniert werden. Dabei wird das Tensorprodukt der verschiedenen Zustände genommen, sodass $\lvert\psi_1\rangle \otimes\mid\psi_2\rangle \otimes\dots\mid\psi_n\rangle$ gilt.
+\cite[S.3--4]{Lomont04}
+
+\begin{definition}[Qubit]
+    Ein Qubit ist ein Einheitvektor in $\mathbb{C}^2$. Seine orthonormale Basis besteht aus
+    \[
+        \lvert 0\rangle = \begin{pmatrix}1\\0\end{pmatrix}
+        \quad\text{und}\quad
+        \lvert 1\rangle = \begin{pmatrix}0\\1\end{pmatrix}.
+    \]
+    Dabei stellen die Basiszustände die klassischen Bits $0$ und $1$ dar.
+\end{definition}
+Ein Zustandvektor ist ein Spaltenvektor, der sich als eine Linearkombination von verschiedenen Qubits $\lvert \psi \rangle= a_0\lvert 0 \rangle+ a_1\lvert 1\rangle$ mit komplexen Koordinaten $a_0,a_1\in\mathbb{C}$ schreiben lässt. Die Koeffizienten sind dabei die Wahrscheinlichkeitsamplitude und müssen die NOrmierungsbedingung erfüllen $|a_0|^2+|a_1|^2=1$. Es können dann verschiedene Qubits miteinander kombiniert werden so Spannen zwei Qubits den Raum auf der folgende vier Vektoren enthält
+\[
+    \lvert 0 \rangle \otimes \lvert 0 \rangle, \lvert 0 \rangle \otimes \lvert 1 \rangle, \lvert 1 \rangle \otimes \lvert 0 \rangle, \lvert 1 \rangle \otimes \lvert 1 \rangle.
+\]
+Als Kurzform werden die Vektor so geschrieben
+\[
+    \lvert 00\rangle, \lvert 01\rangle, \lvert 10\rangle, \lvert 11 \rangle.
+\]
+Dabei nennt man den Vektor $\lvert \psi \rangle$ den Ketvektor und $\langle \psi \rvert=\lvert\psi\rangle^\dagger=\overline{\lvert\psi\rangle}^T$ sein konjugierte Transponierte Version. Es ist $\langle \phi\mid \psi\rangle$ das innere Produkt zwischen den zwei Vektoren, es nimmt zwei Vektoren und gibt eine komplexe Zahl aus., analog zur schreibweise $(\lvert v\rangle, \lvert w\rangle)$  \cite[S.62]{Nielsen10}. Zwei Vektoren sind orthogonal, wenn ihr inneres Produkt $0$ ist \cite[S.66]{Nielsen10}.
+Zum inneren Produkt und den Rechenregeln gibt es in \cite[S.65]{Nielsen10} mehr Infos.
+
+
+Messungen funktionieren bei Qubits dabei etwas anders. Es wird hierbei auf eine etwas vereinfachte Form geschaut. Wer eine genaue Kontrolle erhalten will muss sich bei dem Positive Operator-Valued Measure (POVM) (\textbf{Quelle noch einfügen, z.B. Nielsen and CHuang S.29}), da aber diese Komplexität nicht ntowendig ist für die Arbeit wird hier nur auf eine Quelle verwiesen. Die Messungen finden in der Basis \(\{\lvert 0 \rangle,\lvert 1\rangle,\dots,\lvert 2^n-1\rangle\}\) über einem System mit $n$-Qubits statt. Als Zustand hat man $\lvert \psi\rangle =\sum_{i=0}^{2^n-1}a_i\lvert i \rangle$. Beim Messen wird nun der Zustand $\lvert i\rangle$ mit der Wahrhscienlcihkeit $p_i=|a_i|^2$ und nach dem Messen geht der Zustand zu $\lvert \psi'\rangle =\lvert i \rangle$ über. Durch die Messung kollapiert die Wellenfunktion, wodurch die Koeeffizienten zurückgegeben werden. Daher kann von einem Zustand nur eine mögliche Antwort erhalten werden und alle anderen Informationen über den Zustand werden gelöscht. Das macht die Berechnung mit Quantencomputern auch so schwierig. \cite[S.5--8]{Lomont04}. Die Kombination mehrere Wellenfunktion wird in der Quantenmechanik auch Superposition gennant. Diese lässt sich mathematisch als Linearkombination darstellen.
+\begin{theorem}
+    Es ist nicht möglich einen Computer zu bauen der jeden beliebigen Quantenzustand klonen kann.
+\end{theorem}
+\begin{proof}
+    \cite[S.6--8]{Lomont04}
+\end{proof}
+Um nun effizient auf einem Quantencomputer zu rechnen, werden Quantenzustände durch unitäre Operationen transformiert. Es wird also eine $n$-Qubit Maschine erzeugt, auf diese unitäre Operationen angewandt bis der gewünschte Zustand erreicht ist, dieser wird anschließend gemessen. Dabei agiert der Quantencomputer immer nur auf einer geringen Anzahl von Qubits gleichzeitig, um das auch physikalisch umsetzbar zu machen.
+
+(eventuell noch elementary operation relative to (B,U) und Expansions ergänzen)
+Es wird nun eine Menge an gültigen Operationen auf dem Quantensystem definiert mit $\mathbb{U}_T=\{H,CNOT,CCNOT,P\}$ mit
+\begin{align*}
+    H                    & = \frac{1}{\sqrt{2}}
+    \begin{pmatrix}
+        1 & 1  \\
+        1 & -1
+    \end{pmatrix}
+                         &                      & \text{Hadamard-Matrix},                           \\
+    \operatorname{CNOT}  & =
+    \begin{pmatrix}
+        1 & 0 & 0 & 0 \\
+        0 & 1 & 0 & 0 \\
+        0 & 0 & 0 & 1 \\
+        0 & 0 & 1 & 0
+    \end{pmatrix}
+                         &                      & \text{Controlled NOT},                            \\
+    \operatorname{CCNOT} & =
+    \begin{pmatrix}
+        1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+        0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+        0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+        0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+        0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\
+        0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\
+        0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 \\
+        0 & 0 & 0 & 0 & 0 & 0 & 1 & 0
+    \end{pmatrix}
+                         &                      & \text{Controlled-Controlled NOT},                 \\
+    P                    & =
+    \begin{pmatrix}
+        e^{i\theta/2} & 0              \\
+        0             & e^{-i\theta/2}
+    \end{pmatrix}
+                         &                      & \text{Phasenmatrix},\quad \cos\theta=\frac{3}{5}.
+\end{align*}
+Das ist die Gruppe der zulässigen Quantenoperationen in einer $n$-Qubit Maschine.
+\begin{definition}
+    Ein Register ist eine Untermenge von möglichen Qubits eines Quantencomputers. Es wird dabei häufig $\lvert a\rangle \lvert b\rangle$ geschrieben um zu zeigen, dass erste Register befindet sich im Zustand $\lvert a\rangle$ und das zweite Register in dem Zustand $\lvert b\rangle$.
+\end{definition}
+Um effizient Quantenberechnungen durchzuführen, werden dafür sowohl effiziente Quantenprozess benötigt als auch klassische Berechnungsmethoden um anschließend im Postprocess aus den Daten die gewünschte Antwort zu erhalten. Dass sind zwei getrennt zu lösende Probleme.
+\begin{remark}
+    Bei Quantenalgorithmen handelt es sich um probalisistische Algorithmen, die nur mit einer gewissen Wahrscheinlichkeit ein Problem lösen. Dieser sind aber in der Praxis trotzdem oft ausreichend, da das Experiment mehrfach durchgeführt wird und dann die Mehrheit genommen wird.
+\end{remark}
+
+\section{Hidden Subgroup Problem}
+Das Ziel ist ist es für einen Gruppe $G$ eine Untergruppe $H$ zu finden, sodass zu lösende Problem einfacher zu lösen in $H$ als in $G$ ist (HSP).
+\begin{definition}[Nebenklassen]
+    Sei $H$ eine Untergruppe von $G$ und $a\in G$, dann nennt man $aH=\{ah\mid h\in H\}$ bzw. $ha={ha\mid h \in H}$ eine Links- bzw. Rechtsnebenklasse von $H$.
+\end{definition}
+\cite[S.40]{Karpf24}
+\begin{definition}[Nebenklassentrennende Funktion]
+    Sei $G$ eine Gruppe, $H\leq G$ eine Untergruppe, $X$ eine endliche Menge, dann ist die Funktion $f:G\rightarrow X$ eine nebenklassendtrennende Funktion von $H$ für alle $g_1,g_2\in G$ mit $f(g_1)=f(g_2)$, genau dann wenn gilt $g_1H=g_2H$.
+\end{definition}
+\begin{example}
+    Sei $G=\mathbb{Z}_6$ und $H={0,3}$ dann ist eine solche Funktion gegeben durch $f(x)=x\bmod 3$. Denn es gilt zum Beispiel $f(0)=f(3)$.
+\end{example}
+\begin{definition}[The Hidden Subgroup Problem]
+    Sei $G$ eine Gruppe, $X$ eine endlcihe Menge und $f:G\rightarrow X$ eine Funktion, sodass eine Untergruppe $H<G$ exestiert für die $f$ ein nebenklassendtrennende Funktion von $H$ ist. Durch Informationen die man von Auswertungen von $f$ enthält, bestimme ein generierende Menge von $H$.
+\end{definition}
+\cite[S.10]{Lomont04}
+\begin{remark}
+    Ein klassischer Algorithmus kann für jede endliche Gruppe $G$, die Funktion $f(g)$ für $g\in G$ bestimmen und damit $H$ mit $|G|$-mal anwenden der Funktion berechnen. Ein Quantenalgorithmus soll diese Zeit nun auf einen Algorithmus der Komplexität $\mathcal{O}(\log|G|)$ reduzieren.
+\end{remark}
+\begin{example}
+    Sei $N\in\mathbb{N}_{>1}$ und $X$ eine endlcihe Menge. Sei die Gruppe $G=(\mathbb{Z}_N,+)$ die additive Gruppe der Ganzzahlen modulo $N$. Sei nun eine Funktion $f:G\rightarrow X$ gegeben, sodass eine Untergruppe $H=\langle d\rangle$ von $G$ exestiert und $f$ die Nebenklassen von $H$ separiert. Sei $M=|H|$ die Ordnung der Untegruppe und ein Quantencomputer gegeben, auf dem die unitäre
+    Transformation $U_f:\lvert x\rangle \lvert y\rangle \rightarrow \lvert x\rangle\lvert f(x)\oplus y\rangle$ realisiert werden kann, wobei $\oplus$ ist die bitweise Addition darstellt. Die Untergruppe $H$, ihre Ordnung $M$ und ihre Erzeuger $d$ sind unbekannt. Es ind die Gruppen $G$ und ein Quantenorakel zur Auswertung der Funktion $f$ gegeben $f$.
+
+    Ziel ist es, mithilfe möglichst weniger Auswertungen von $f$ ein Erzeugendensystem von $H$ zu bestimmen.
+\end{example}
 \subsection{Quanten-Fouriertransformation}
+Die Fast Fourier Transform (FFT) reduziert Zeit von $O(n^2)$ zu $O(n\log n)$. Mehr Infos zu QFT gibt es unter \cite{Ekert96}.
+\begin{definition}[Quantum Fourier Transform]
+    Sei $N\in\mathbb{N}$ und $\lvert x\rangle $ ein zustand mit $x\in\{0,\dots,N-1\}$. Dann ist die Quanten Fouriertransformation (QFT) gegeben durch
+    \[
+        \operatorname{QFT}_N=\frac{1}{\sqrt{N}}\sum_{y=0}^{N-1}\exp(\frac{2\pi i xy}{N})\lvert y\rangle.
+    \]
+\end{definition}
+\textbf{Wie wird QFT auf Quantencomputer umgesetzt}
+(Aus Excact Quantum Fourier Transform) Nacher wird QFT noch auf nicht zyklischen Gruppen definiert. $\frac{1}{\sqrt{N}}$ wird benötigt um die Transformation unitär zu machen und damit eine valide Quantentransoformation zu erhalten. Sei nun $G=\{\lvert 0\rangle,\lvert 1\rangle,\dots, \lvert N-1\rangle\}$ und $H=\{\lvert 0\rangle,\lvert d\rangle,\lvert 2d\rangle, \dots, \lvert (M-1)d-1\rangle\}$. Angewndet auf zwei Register ergibt das
+\begin{align*}
+    \text{QFT auf erstem Register}\lvert 0\rangle \lvert 0\rangle & \longrightarrow \frac{1}{\sqrt{N}}\sum_{i=0}^{N-1}\lvert i\rangle \lvert 0 \rangle     \\
+    \text{f anwenden}                                             & \longrightarrow \frac{1}{\sqrt{N}}\sum_{j=0}^{N-1}\lvert j\rangle \lvert f(j) \rangle.
+\end{align*}
+Wenn man nun das zweite Register Messen will um den Wert $f(i_0)$ zu erhalten kolabiert der Zustand und es bleiben nur diejenigen Werte im ersten Register zurück, die $f(i_0)$ im zweiten Register als Wert haben. Genauer gesagt die Rechtsnebenklasse $H+j_0$. Die Funktion $f$ separiert also die Nebenklassen von $H$. Diese Verwicklung/entanglement exestiert so nicht bei klassischen Computern und führt dazu, dass Quantencomputer schneller sein können. Ein weiterer Grund ist, dass gleichzeitig in $2^n$ Zustände Berechnung durchgeführt werden können, man aber nur $n$ Qubits manipulieren muss.
+\begin{align*}
+    \text{Messen:}                      & \rightarrow\frac{1}{\sqrt{M}}\sum_{h\in H}\lvert i_0+h\rangle =\frac{1}{\sqrt{M}}\sum_{s=0}^{M-1}\lvert i_0+sd\rangle                                                                                                            \\
+    \operatorname{QFT}_N\text{anwenden} & \rightarrow \frac{1}{M}\sum_{s}\frac{1}{\sqrt{N}}\sum_{k=0}^{N-1}\exp(\frac{2\pi(j_0+sd)k}{N})\lvert k\rangle= \frac{1}{MN}\sum_{k=0}^{N-1}\exp(\frac{2\pi i j_0k}{N})\lvert k\rangle \sum_{s=0}^{M-1}\exp(\frac{2\pi i sdk}{N})
+\end{align*}
+Es kann nun $\frac{d}{N}=M$ genutzt werden um die geomtriesche Reihe auszuwerten
+\[
+    \sum_{s=0}^{M-1}\exp(\frac{2\pi i sdk}{N})^s =\begin{cases}
+        0\text{ wenn } M\nmid k \\
+        M\text{ wenn } M\mid k
+    \end{cases}
+\]
+Dadurch sind nur noch die Werte von $k$ Vielfache von $M$ wodurch sich die Superposition zu
+\[
+    \lvert \psi_f \rangle=\frac{1}{\sqrt{d}}\sum_{t=0}^{d-1}\exp(\frac{2\pi i j_0tM}{N})\lvert tM\rangle
+\]
+vereinfachen lässt. Misst man nun an dieser Stelle erhält man ein Vielfaches von $M$ in $\{0,M,\dots(d-1)M\}$ mit einer uniformen Wahrscheinlichkeit. Dieses Vorgang muss nur mehrfach wiederholt werden, um verschiedene Vielfache von $M$ zu erhalten. Anschließend muss von diesem das GCD genommen werden um $M$ mit hoher Wahrscheinlichkeit zu erhalten. \textbf{Eventuell noch Komplexität hinzufügen Wang S.11}
+\cite[S.10--12]{Lomont04}
+
+\textbf{Der Hidden Subgroup Algorithm, Zyklischer Fall}
+Sei $G=\mathbb{Z}_N$ für $N\geq 1$ eine Gruppe und eine Quantenblackbox der die Funktion $f:\lvert x\rangle\lvert y\rangle \rightarrow \lvert x \rangle \lvert f(x)\oplus y\rangle$ in konstanter Zeit auswertet gegeben. $f$ ist konstant in einer Untergruppe $H=\langle d\rangle$ von $G$ und ist unterschiedlich in Nebenklassen von $H$. Es soll dann der Integer $d$ in der Zeit $\mathrm{O}(\log^2 N)$ mit mindestens Wahrscheinlichkeit $\frac{3}{4}$ gefunden werden und maximal $O((\log N)^k)$ Qubits verwendet.
+
+
+\textbf{Der generelle Fall für abelsche Gruppen}
+\begin{theorem}
+    Jede endliche abelsche Gruppe $G$ besteht aus einer direkten Summe von zyklischen Gruppen. (Ist schon im vorherhigen Kapitel)
+\end{theorem}
+\begin{theorem}[Cheun, Mosca]
+    Sei eine endliche abelsche black-box Gruppe $G$ gegeben. Die Zerlegung von $G$ in eine direkte Summe von zyklischen Gruppen von Primzahl Ordnung kann in polyomialzeit auf einem Quantencomputer berechnet werden.
+\end{theorem}
+\begin{proof}
+    Hier Steht als Quelle Watrous: Quantum algorithms for solvable groups, Proceedings of the 33rd ACM Symposium
+    on Theory of Computing, 2001, pp. 60--67.
+\end{proof}
+Es gibt einen effizienten Algorithmus in um für $G\simeq \mathbb{Z}_{N_1}\oplus \mathbb{Z}_{N_2}\oplus \dots \mathbb{Z}_{N_k}$ die $N_i$ zu finden. Was bei eienm klassichen PC nicht bekannt ist, es kann aber effizient in diesem gerechnet werden.
+
+Sei $G\simeq \mathbb{Z}_{N_1}\oplus \mathbb{Z}_{N_2}\oplus \dots \mathbb{Z}_{N_k}$ eine endliche additive abelsche Gruppe und angenommen man hat eine Funktion $f: G\rightarrow X$ mit $X$ ist eine endliche Menge, dann exestiert eine Untergruppe $H<G$, sodass $f$ Nebenklassen von $H$ aufteilt. Die Elemente von $G$ werden als Tupel $g=(g_1,\dots,g_k)$ mit $g_j$ ist ein Integer $\bmod N_j$ oder in $\{0,1\dots,N_j-1\}$. Es wird $-g$ als das Additivinverse verwendet von $G$.
+\begin{definition}
+    Ein Charakter einer Gruppe $G$ ist ein Gruppenhomorphismus
+    \[
+        \chi:G\rightarrow \mathbb{C}^*.
+    \]
+    Es gilt dann $\chi(g_1+g_2)=\chi(g_1)+\chi(g_2)$.
+\end{definition}
+Dabei hat $G$ eine additive Struktur und $\mathbb{C}^*$ eine multiplikative Struktur.
+
+
+Durch Charaktere werden zyklische Gruppen auf endliche abelsche Gruppen verallgemeinert (überführt additive Gruppenstruktur in multiplikative Struktur komplexer Zahlen)
+Sei $\chi:G\rightarrow\mathbb{C}^*$ ist ein Charakter, $\beta_1=(1,0,0,\dots,0)\in G,\beta_2=(0,1,0,0,\dots,0)\in G,\dots\beta_k=(0,0,\dots,0,1)\in G$. Dann gilt für jedes Element $g=(g_1,g_2,\dots,g_k)$
+\[
+    \chi(g)=\chi\left(\sum_{j=1}^{k}g_j\beta_j\right)=\prod_{j=1}^{k}\chi(\beta_j)^{g_j},
+\]
+damit ist $\chi$ komplett durch die Werte von $\beta_j$ definiert. Da $\beta_j$ die Ordnung $N_j$ hat, muss $\chi(\beta_j)$ eine Ordnung die $N_j$. Dann muss gelten $\chi(\beta_j)=\omega_{N_j}^{h_j}$ für $h_j\in\mathbb{Z}$, wobei $\omega_N$ die $N$-te primitive Einheitswurzel ist. Es ist hierbei ausreichend $h_j\in\{0,1,\dots,N_j-1\}$ da die Werte der Einheitswurzel peridodisch sind und daher kann jeder Charakter $\chi$ durch eine Tupel $(h_1,h_2,\dots,h_k)$ bestimmt werden. Dadurch kann jeder Charakter $\chi$ durch ein Element von $G$ bezeichnet werden. Es gilt dann für jedes $g\in G$, dass
+\[
+    \chi_g:G\rightarrow \mathbb{C}^*,h\mapsto\prod_{j=1}^{k}\omega_{N_j}^{g_j h_j},\quad h\in G.
+\]
+Aus der Definition folgt, dass für alle $g,h\in G$ gilt
+\[
+    \chi_g(h)=\chi_h(g) \quad\text{und}\quad \chi_g(-h)=\frac{1}{\chi_g(h)}
+\]
+Es ist dann $\chi(G)$ die Menge aller solcher Homorphismen, die eine Gruppe mit der Operation $\chi_{g_1},\chi_{g_2}=\chi_{g_1+g_2}$ und Identität $\chi_e$.
+\begin{theorem}\label{theo:chi-isomorph}
+    Für jede endliche abelsche Gruppe $G$ ist $\chi(G)\simeq G$.
+\end{theorem}
+\begin{proof}
+    In \cite[S.18, Theorem 3.7]{Lomont04}
+\end{proof}
+
+\begin{theorem}\label{theo:char-ident}
+    Sei $G$ eine endliche abelsche Gruppe und $\chi\in\chi(G)$ ein Charakter und $\chi_e: G\rightarrow 1$ die Identität des Charakters. Dann gilt
+    \[
+        \sum_{g\in G}\chi(g)=\begin{cases*}
+            |G|\quad \text{wenn }\chi=\chi_e \\
+            0\quad \text{wenn }\chi\neq \chi_e.
+        \end{cases*}
+    \]
+\end{theorem}
+\begin{proof}
+    Nach dem Struktursatz~\ref{theo:struktursatz}~\ref{theo:struktursatz} kann die Gruppe in direkte Summe aufgeteilt werden, sodass gilt $G\simeq \mathbb{Z}_{N_1}\oplus\dots\oplus\mathbb{Z}_{N_k}$. Mit Theorem~\ref{theo:chi-isomorph} gilt für $h=(h_1,\dots,h_k)\in G$
+    \begin{align*}
+        \sum_{g\in G}\chi_h(g)
+         & =\sum_{g_1=0}\sum_{g_1=0}^{N_1-1}\dots\sum_{g_k=0}^{N_k-1}
+        \prod_{j=1}^{k}\omega_{N_j}^{h_j g_j}                          \\
+         & = \prod_{j=1}^{k}
+        \left(\sum_{g_j=0}^{N_j-1}
+        \left(\omega_{N_j}^{h_j}\right)^{g_j}\right).
+    \end{align*}
+    Wenn $\chi_h\neq \chi_e$ ist, dann existiert mindestens ein  $j\in\{1,\dots,k\}$ mit $\omega_{N_j}^{h_j}\neq 1$, da sonst für alle $\chi_h=1=\chi_e$ gelten würde. Da für die Einheitswurzel ${\left(\omega_{N_j}^{h_j}\right)}^{N_j}= {\left(\omega_{N_j}^{N_j}\right)}^{h_j}=1$ gilt, folgt mit der geometrischen Summenformel
+    \[
+        \sum_{g_j=0}^{N_j-1}{\left(\omega_{N_j}^{h_j}\right)}^{g_j}=\frac{1-{\left(\omega_{N_j}^{h_j}\right)}^{N_j}}{1-\omega_{N_j}^{h_j}}=0.
+    \]
+    Dadurch verschwindet das gesamte Produkt und es gilt $\sum_{g\in G}\chi_h(g)=0$. Wenn $\chi_h=\chi_e$, dann ist $\chi_h(g)=1$ für alle $g\in G$ und damit $\sum_{g\in G}\chi_h(g)=|G|$.
+\end{proof}
+\cite[S.19]{Lomont04}
+\begin{theorem}\label{theo:isomorph-grup-selbe-ordnung}
+    Es gilt dann $G/H\simeq H^\perp$ und $H^{\perp\perp}=H$.
+\end{theorem}
+\begin{proof}
+    \cite[S.19]{Lomont04}, etwas länger
+\end{proof}
+\textbf{Hier noch alles von dem Fragezeichen ergänzen}
+\subsection{Die generelle abelsche Gruppen QFT}
+Die QFT gibt Vielfache des Generators der orthogonalen Untergruppe $H^\perp$ zurück. Es werden nun drei Quantenoperationen über der Gruppe $G$ definiert.
+\begin{align*}
+    \text{Die Fourier Transformation über G:} \operatorname{QFT}_G & =\frac{1}{\sqrt{|G|}}\sum_{g,h\in G}\chi_g(h)\lvert g\rangle \langle h\rvert \\
+    \text{Der Translations Operator:}\tau_t                        & =\sum_{g\in G}\lvert t+g\rangle \langle g\rvert                              \\
+    \text{Phasenverschiebungsoperator:}\phi_h                      & =\sum_{g\in G}\chi_g(h)\lvert g\rangle \langle g\rvert.
+\end{align*}
+Für eine zyklische Gruppe $G=\mathbb{Z}_N$ ist die Fouriertransformation immer noch genau gleich wie vorher, da $\chi_h(g)=\exp(\frac{2\pi i h g}{N})$ gilt.
+Als Erstes muss überprüft werden, dass die Fouriertransformation auch eine Untergruppe $H$ auf ihrer orthogonalen Untergruppe $H^\perp$ abbildet.
+\begin{theorem}\label{theo:qft-H}
+    Für eine Gruppe $G$ mit Untergruppe $H$ gilt
+    \[
+        \operatorname{QFT}_G\lvert H\rangle=\lvert H^\perp\rangle
+    \]
+\end{theorem}
+\begin{proof}
+    Es gilt für wegen der Definition einer Untergruppe $\lvert H\rangle =\frac{1}{\sqrt{|H|}}\sum_{h\in H}\lvert h\rangle$. Seien $|G|=N$ und $|H|=M$, dann gilt
+    \begin{align*}
+        \operatorname{QFT}_G\lvert H\rangle & = \frac{1}{\sqrt{N}}\sum_{g,h'\in G}\chi_g(h')\lvert g\rangle \langle h'\rvert\frac{1}{\sqrt{|h|}}\sum_{h\in H}\lvert h\rangle \\
+                                            & = \frac{1}{\sqrt{NM}}\sum_{g,h'\in G, h\in H}\chi_g(h')\lvert g \rangle \langle h'\mid \rangle                                 \\
+                                            & =\frac{1}{\sqrt{NM}}\sum_{g\in G,h\in H}\chi_g(h)\lvert g\rangle                                                               \\
+                                            & = \frac{1}{NM}\sum_{g\in G}\left(\sum_{h\in H}\chi_g(h)\right)\lvert g\rangle.
+    \end{align*}
+    Denn es gilt für $\langle h\mid h'\rangle=\begin{cases*}
+            1,\quad h=h', \\
+            0,\quad h'\neq h,
+        \end{cases*}$ also bleiben nur die $h$ erhalten für die $h=h'$ in der Summe gilt. Es ist $\sum_{h\in H}\chi_g(h)$ der Koeffizient des Vektors $\lvert g\rangle$. Dann ist $\chi_g$ der Charakter von $G$, auch ein Charakter von $H$, dann gilt mit Theorem~\ref{theo:char-ident}
+    \[
+        \sum_{g\in G}\chi(g)=\begin{cases*}
+            |H|\quad \text{wenn }\chi=\chi_e \\
+            0\quad \text{wenn }\chi\neq \chi_e.
+        \end{cases*}
+    \]
+    $\chi_g$ ist genau dann die Identität, wenn für $H$ gilt $\chi_g(h)=1$ für alle $h\in H$ und damit auch $g\in H^{\perp}$. Dann folgt für die Gleichung
+    \[
+        \frac{1}{\sqrt{NM}}\sum_{g\in H^\perp}|H|\lvert g\rangle = \frac{M}{\sqrt{NM}}\sum_{g\in H^\perp}\lvert g\rangle = \lvert H^\perp\rangle.
+    \]
+    Denn es gilt mit Lemma~\ref{theo:isomorph-grup-selbe-ordnung} $G/H\simeq H^{\perp}$ und da isomorphe Gruppen(eventuell noch definieren) die selbe Ordnung haben gilt $|G/H|=|H^\perp$. Mit dem Satz von Lagrange(auch noch definieren) gilt dann $|G/H|=\frac{|G|}{|H|}$ und damit für den Kehrwert $\frac{M}{N}=\frac{1}{|H^\perp|}$.
+\end{proof}
+\cite[S. 20--21]{Lomont04}
+
+\begin{theorem}\label{theo:kom-gesetz-g-operatoren}
+    Für jedes $h,t\in G$ gilt
+    \begin{align*}
+        \chi_h(t)\tau_t\phi_h      & =\phi_h\tau_t                   \\
+        \operatorname{QFT}_G\phi_h & = \tau_{-h}\operatorname{QFT}_G \\
+        \operatorname{QFT}_G\tau_t & = \phi_t\operatorname{QFT}_G
+    \end{align*}
+\end{theorem}
+
+\begin{proof}
+    Es ist die Identität $I=\sum_{a\in G}\lvert a\rangle \langle a\rvert$.
+    \begin{align*}
+        \operatorname{QFT}_G\tau_t
+         & = \left(\frac{1}{\sqrt{|G|}}\sum_{g,h\in G}\chi_g(h)\lvert g\rangle \langle h\rvert\right)\left(\sum_{g'\in G}\lvert t+g'\rangle \langle g'\rvert\right)
+        =\frac{1}{\sqrt{|G|}}\sum_{g,g',h\in G}\chi_g(h)\lvert g\rangle \langle h\mid t+g'\rangle \langle g'\rvert                                                                                \\
+         & = \frac{1}{\sqrt{|G|}}\sum_{g,g'\in G}\chi_g(t+g')\lvert g\rangle\langle g'\rvert
+        = \frac{1}{\sqrt{|G|}}\sum_{g,g'\in G}\chi_g(t)\chi_g(g')\lvert g\rangle \langle g'\rvert                                                                                                 \\
+         & =  \frac{1}{\sqrt{|G|}}\sum_{a,g,g'\in G}\chi_g(t)\chi_g(g')\lvert a\rangle \langle a \rvert \lvert g\rangle \langle g'\rvert
+        = \frac{1}{\sqrt{|G|}}\sum_{a,g,g'\in G}\chi_a(t)\chi_g(g')\lvert a\rangle \langle a \rvert \lvert g\rangle \langle g'\rvert                                                              \\
+         & = \left(\sum_{a\in G}\chi_a(t)\lvert a\rangle\langle a\rvert \right) \left(\frac{1}{|G|}\sum_{g,g'\in G}\chi_g(g')\lvert g\rangle \langle g'\rvert\right) =\phi_t\operatorname{QFT}_G.
+    \end{align*}
+\end{proof}
+Nun hat man alle Hilfsmittel um den Algorithmus durchzuführen.
+\begin{enumerate}
+    \item Es werden zu Beginn zwei Register mit $0$ inialisiert, also $\lvert \psi_0\rangle = \lvert 0\rangle\lvert 0\rangle$. Nun wird die Quanten Fouriertransformation auf das erste Register angwendet
+          \[
+              \lvert \psi_0\rangle \overset{\operatorname{QFT}_G}{\rightarrow}
+              \lvert \psi_1\rangle=\frac{1}{\sqrt{|G|}}\sum_{g\in G}\lvert g\rangle \lvert 0 \rangle,
+          \]
+          wodurch man eine Superposition aller Element von $G$ erhält.
+    \item Nun wird auf das zweite Register die Funktion $f$ angewendet die $G$ in Nebenklassen teilt
+          \[
+              \lvert \psi_1\rangle \overset{f}{\rightarrow} \lvert \psi_2\rangle =
+              \frac{1}{\sqrt{|G|}}\sum_{g\in G}\lvert g\rangle \lvert f(g) \rangle.
+          \]
+          Die Funktion $f$ erlaubt dann wie bisher die Vereinfachung und $\tau_t\lvert H\rangle = \lvert t+H\rangle$
+          \begin{align*}
+              \lvert \psi_2\rangle
+               & = \frac{1}{\sqrt{|T|}}\sum_{t\in T}\lvert t+H\rangle \lvert f(t) \rangle
+               & = \frac{1}{\sqrt{|T|}}\sum_{t\in T}\tau_t\lvert H\rangle \lvert f(t) \rangle
+          \end{align*}
+          wobei $T=\{t_1,\dots, t_m\}$ eine Menge ist, die aus jeder Nebenklasse von $H$ in $G$ genau einen Repräsentanten enthält.
+    \item Nun wendet man die QFT auf das erste Register an und verwendet die Theoreme~\ref{theo:qft-H} und~\ref{theo:kom-gesetz-g-operatoren}
+          \begin{align*}
+              \lvert \psi_2\rangle
+               & \overset{\operatorname{QFT}_G}{\rightarrow}\frac{1}{\sqrt{|T|}}\sum_{t\in T}\operatorname{QFT}_G\tau_t\lvert H\rangle \lvert f(t) \rangle \\
+               & = \frac{1}{\sqrt{|T|}}\sum_{t\in T}\phi_t\operatorname{QFT}_G\lvert H\rangle \lvert f(t) \rangle
+               &= \frac{1}{\sqrt{|T|}}\sum_{t\in T}\phi_t\lvert H^{\perp}\rangle \lvert f(t) \rangle
+          \end{align*}
+          Aus Theorem~\ref{theo:isomorph-grup-selbe-ordnung} folgt $|T|=|G|/|H|=|H^{\perp}|$. Nach dem Prinzip der deferred measurement können Messungen bei einem Quantensystem sowohl in der mittleren Phase als auch am Ende durchgeführt werden (vgl.Nielsen & Chuang~\cite[S.186]{Nielsen10}). Die Phase $\phi_t$ beinflusst auch nicht die Amplitude, so kann auch zuerst das zweite Register gemesen werden.
+          \item Es wird nun das erste Register gemesen, dann erhält man ein zufälliges Element von $H^{\perp}$
+\end{enumerate}
+Da $(H^\perp)^\perp=H$ gilt kann man aus einem Erzeugendensystem von $H^\perp$ auch $H$ eindeutig bestimmen. (\textbf{Hier evnetull noch Beweis beziehungsweise Wahrscheinlichkeit ergänzen \cite[Theorem D.1 im Appendix D]{Lomont04}})
+Es wurde also ein Erzeugendensystem $\{g^1,g^2,\dots,g^t\}$ für $H^\perp$ gefunden. Als letzten Schritt des Algorithmus soll hieraus effizient ein Erzeugendensystem für $H$ gefunden werden. Da ${(H^{\perp})}^{\perp}=H$  gilt $h\in H$, genau dann wenn $\chi_h(h_j')=1$ für alle $j=1,2,\dots t$. Sei $d=\operatorname{kgV}{N_1,N_2,\dots,N_k}$ und $\alpha_l=d/N_l$, wodurch $\omega_{N_l}=\omega_d^{\alpha_l}$ ist. Damit ist dann $\chi_h(h_j')=\prod_{l=1}^{k}\omega_d^{\alpha_l h_l g_l^j}=1$, genau dann wenn $\sum_{l=1}^{k}\alpha_l h_l g_l^j\equiv 0 \bmod d$. Um nun Elemente von $H$ zu finden, müssen zufällige Lösungen des Lineares Kongruenzsystem gefunden werden
+\begin{align*}
+    \alpha_1g_1^1X_1+\alpha_2g_2^1X_2+ \cdots +\alpha_k g_k^1X_k &\equiv 0 \bmod d\\
+    \alpha_1g_1^2 X_1+\alpha_2g_2^2 X_2+ \cdots +\alpha_k g_k^2 X_k &\equiv 0 \bmod d\\
+    \dots\\
+    \alpha_1g_1^t X_1+\alpha_2g_2^t X_2+ \cdots +\alpha_k g_k^t X_k &\equiv 0 \bmod d.
+\end{align*}
+Wenn man den Algorithmus nun $T=t_1+\lceil\log|G|\rceil$ ausführt, erhält man Elemente $g^1,g^2,\dots,g^T\in H^{\perp}$. Da $H^{\perp}\subseteq G$, erzeugen diese Elemente $H^{\perp}$ mit der Wahrscheinlichkeit $p_1\geq 1-1/2^{t_1}$. Es sollen nun Lösungen aus dem LGS ausgewählt werden um $S=t_2+\lceil \log|G|\rceil$ Samples aus $H$ zu erhalten, dass $H$ mit der Wahrscheinlichkeit $p_2\geq 1-1/2^{t_2}$. Das lineare Kongruenzsystem lässt sich in Matrixform darstellen als $AX\equiv 0 \bmod d$. Nun ist es möglich dieses System effizient mit der Smith-Normalform von $A$ zu lösen \textbf{Noch Quelle ergänzen}. Es ist dann mögliche die Diagonalmatrix $D=UAV$ zu bestimmen. Es kann dann eine Lösung zu $DY\equiv 0\bmod d$ gefunden werden indem man die lineare Kongruenz löst, daraus lässt sich dann $X=VY$ als Lösung des System bestimmen. Dadurch werden Generatoren von $H$ mit mindestens Wahrscheinlichkeit $(1-\frac{1}{2^{t_1}})(1-\frac{1}{2^{t_2}})$. Da sich auch die QFT in ihre direkten Summen zerlegen lässt. Wählt man nun $t_1=t_2=\lceil |G|\rceil +1$ ergibt eine Erfolgswahrscheinlichkeit von $1-\frac{1}{|G|}$. Es können dann $D$ und $V$ in Komplexität $\mathrm{O}(\log|G|\log\log|G|)$ berechnet werden (hängt von Smith-Normalform ab). Dann wir das System $\mathrm{O}((\log|G|)^k)$ und somit ergibt sich ingesamt eine Zeit $\mathrm{O}((\log|G|)^k)$.
+\begin{theorem}
+    Aus Lomont S.23.
+\end{theorem}
+\subsection{Woher kommt der Speed-Up}
+\subsection{Wie wird Exponenziert in Quantencomputern}
+\subsection{Aufwandsabschätzung}
+Wie viele Operationen über Grundkörper, je nach Kurvenform unterschiedliche, Einfluss auf Bitlänge, Gegenüberstelleung von verschiednene Arten von ECC
+
+
+Es wurde also gezeigt, dass das Hidden Subgroup Problem auf endlichen abelschen Gruppen unter geeigneten Voraussetzung mithilfe eines Quantencomputers in polynomial Zeit gelöst werden kann. Da es sich bei $E(\mathbb{F}_q)$ und $\operatorname{Jac}_C(\mathbb{F}_q)$ um endliche abelsche Gruppen handelt, kann für diese das diskrete Logarithmus Problem auf ein abelsches Hidden Subgroup Problem reduziert werden. Shor nutzt dabei die gezeigte Methode aus um das DL-Problem zu lösen.
+\section{Shors Algorithmus auf ECC}
+Sei $G$ eine Gruppe und $g,h\in G$, sodass ein $d\in\mathbb{N}_0$ exestiert mit $h=g^d$. Es soll dann $d=\log_g(h)$ gefunden werden, wenn nur $g$ und $h$ bekannt sind. Gegeben sind eine Gruppe $G$ und ein Element $g\in G$ das die Ordnung $N$ besitzt und das gilt $g^N=e_G$. Außerdem ist $h\in G$ gegbeen, sodass für $d\in \mathbb{N}$ gilt $h=g^d$. Die Gruppe $G'$ aus dem AHSP ist nicht die gleiche wie die Gruppe $G$, da diese durch $G=\mathbb{Z}_N\times \mathbb{Z}_N$ gegeben war. Dann gilt mit $|\mathbb{Z}_N|=N$, dass 
+\[
+|G|=N^2.
+\]
+Jedes Element $g\in G$ hat daher die Form $g=([x]_{N\mathbb{Z}},[y]_{N\mathbb{Z}})$ mit $[x]_{N\mathbb{Z}}$ und $[y]_{N\mathbb{Z}}$ sind Nebenklassen in $\mathbb{Z}_N$. Es gilt offensichtlich $[x]_{N\mathbb{Z}}=[x\bmod N]_{N\mathbb{Z}}$ für die Nebenklasse. Das ermöglicht die Repräsentation eines Elements von $G$ als ein Vektor im Hilbertraum
+\[
+\lvert g\rangle = |([x]_{N\mathbb{Z}},[y]_{N\mathbb{Z}})\rangle =\lvert x\bmod N\rangle \otimes \lvert y\mod N\rangle.
+\]
+Dabei ist $H=\langle g\rangle \leq G$, dass eine zyklische Gruppe Ordnung $N$ ist. Dann ist $f:G\rightarrow H, ([x]_{N\mathbb{Z}},[y]_{N\mathbb{Z}})\mapsto h^x g^y$ mit $h,g\in G$ gegeben. Da für das DL-Problem $h=g^d$ gilt, erhält man
+\[
+f([x]_{N\mathbb{Z}},[y]_{N\mathbb{Z}})=(g^d)^xg^y=g^{dx+y}\in\langel g\rangle.
+\]
+\cite[S.310--312]{Nielsen10}
+
+
+Nach Zalka, Proos und Zalka braucht ein Quantencomputer $\mathcal{O}(n)$ Qubits und $\mathcal{O}(n^3)$ Toffoli-Gatter, wobei $n$ die Bitlänge darstellt.\cite[S.2]{Huang25} \textbf{Nocha us Proos und Zalka rausziehen}
+
+Sei $E$ eine elliptische Kurve über dem Körper $\mathbb{F}_q$ mit $E:y^2=x^3+ax+b$ (kann auch allgemeine Weierstraßgleichung haben). Wähle nun einen Punkt $P$ mit Ordnung $r$ und einen Punkt $Q$, sodass gilt
+\[
+    Q=kP.
+\]
+Da $E(\mathbb{F}_q)$ eine endliche abelsche Gruppe ist, gilt $P+Q=Q+P$. Es wird nun die Gruppe $G=\mathbb{Z}_r\times \mathbb{Z}_r$ betrachtet. Jedes Element aus dieser Gruppe ist ein Paar $(a,b)$ mit $a,b\in\mathbb{Z}_r$.
+
+Es wird eine Abbildung definiert $f:\mathbb{Z}_r\times \mathbb{Z}_r
+    \longrightarrow E(\mathbb{F}_q), (a,b)\longmapsto aP+BQ$.
+
+Da $Q=kP$ gilt erhält man $f(a,b)=(a+bk)P$, diese Abbildung liefert genau dann den neutralen Punkt, also $f(a,b)=\mathcal{O}$, wenn
+\[
+    a+bk\equiv 0 \bmod r
+\]
+gilt. Modulo r wird gerechnet, da $P$ die Ordnung $r$ hat und es sich somit ab $r$ wiederholt. Daraus kann man den Kern ableiten
+\[
+    H=\ker(f)=\{(-bk,b)\mid b\in \mathbb{Z}_r\}.
+\]
+Diese Untergruppe enthält die gesuchten Informationen über $k$. Graphisch noch darstellen wie das aussehen könnte.
+
+Shors Algorithmus nutzt nun Quantenparallelität, Gruppenauswertung und die QFT, um Informationen über die versteckte Untergruppe zu erhalten. Daraus lässt sich dann $k$ bestimmen.
+
+\subsection{Sicherheit nach Shor}
+In \cite[S.323]{Scherer19} Beispiel für ECDSA auf Bitcoin und dann Vergleich von klassischem PC und Quantencomputer.
 \section{Shors-Algorithmus auf Hyperelliptischen Kurven}
+Wird analog zu Quanten Fourier auf ECC formuliert nur dieses mal wird die Abbildung
+\[
+    f: \mathbb{Z}_r^2 \longrightarrow \operatorname{Jac}_C(\mathbb{F}_q), \quad (a,b)\longmapsto a[D_1]+b[D_2]
+\]
+verwendet mit \([D_2]=k[D_1]\). Kern ist dann genau gleich und Hidden-Subgroup-Reduktion kann genauso durchgeführt werden.
 Piere Gaudrys Index Calculus Attack erste Möglichkeit das DL-Problem auf dem Jacobian einer hyperelliptischen Kurven von kleinen Geschlecht über einem endlichen Körper schneller als $\sqrt{n}$ mit $n$ Ordnung von der Gruppe. \cite[S.75]{Theriault03}
 HCDLP über binären Körper zu lösen benötigt weniger Ressourcen als HCDLP über allgemeinen endlichen Körpern zu lösen.\cite[S.1]{Huang25}

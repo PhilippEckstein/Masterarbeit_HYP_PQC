@@ -96,73 +96,86 @@ Ein Tourus hat daher Geschlecht 1 und ein Torus mit 2 Löchern Geschlecht 2.
 
 \subsection{Grundlagen der hyperelliptischen Kurven}
 Hyperelliptische Kurven sind eine spezielle Klasse algebraischer Kurven und können daher als eine Generalisierung von elliptischen Kurven betrachtet werden. Eine elliptische Kurve besitzt das Geschlecht $g=1$, wohingegen hyperelliptische Kurven auch ein höheres Geschlecht haben können.
-
-\cite[2--4]{Menezes96}
-\cite[S.304]{Cohen06},\cite[407--408]{Washington08}
+Der Abschnitt basiert auf Menezes et.al~\cite[2--4]{Menezes96}, Cohen et.al~\cite[S.304]{Cohen06}, Washington~\cite[407--408]{Washington08}.
 \begin{definition}
-  Sei $K$ ein Körper mit dem algebraischem Abschluss $\overline{K}$ und $g\geq 1$. Eine hyperellitpische Kurve $C$ vom Geschlecht $g$ über $K$ ist durch die Gleichung
+  Sei $K$ ein Körper mit algebraischem Abschluss $\overline{K}$ und $g\geq 1$. Eine hyperellitpische Kurve $C$ vom Geschlecht $g$ über $K$ ist durch die Gleichung
   \[
     C:\quad y^2+h(x)y=f(x)
   \]
-  mit $h,f\in K[x]$, $\deg(h)\leq g$  und $\deg(f)=2g+1$, wobei $f$ normiert ist, definiert. Gleichzeitig wird wie bei elliptischen Kurven vorrausgesetzt, dass die Kurve keine singulären Punkte besitzt, also dass es keine Punkte $P=(x,y)\in\overline{K}$ gibt mit
-  \begin{align*}
-    y^2+h(x)y=f(x)                                    \\
-    2y+h(x)=0 \quad \text{paritelle Ableitung nach y} \\
-    h'(x)y-f'(x)=0 \quad \text{partielle Ableitung nach x}
-  \end{align*}
-  Außerdem besitzt die Kurve genausow ie eine elliptische Kurve einen Punkte mit Unendlich bezeichnet mit $\infty$.
+  mit $h,f\in K[x]$, $\deg(h)\leq g$ und $\deg(f)=2g+1$ definiert, wobei $f$ normiert ist. Gleichzeitig wird wie bei elliptischen Kurven vorrausgesetzt, dass die Kurve keine singulären Punkte besitzt, also dass für keinen Punkte $P=(x,y)\in C(\overline{K})$
+  \[
+    2y+h(x)=0 \quad \text{und} \quad h'(x)y-f'(x)=0
+  \]
+  gilt. Die zugehörige projektive Kurve besitzt genau einen Punkt im Unendlichen der mit $\infty$ bezeichnet wird.
 \end{definition}
-Das negative von $P=(x,y)$ ist gegeben durch $-P=(x,-y-h(x))$.
-
 \begin{remark}
-  Eine elliptische Kurve ist nach diesen Bedingungen eine Kurve mit dem Geschlecht $1$. Daher sind auch die algorithmischen Eigenschaften die gleichen.
+  Wenn der Körper ungleich Charakteristik $2$ hat, dann kann eine kurze Form der Gleichung verwendet werden und es gilt für die hyperelliptische Kurve $C:y^2=f(x)$ mit $f$ nomiert und $\deg f=2g+1$. Aus der Bedingung an die Nichtsingularität folgt, dass kein Punkt der Kurve die Bedingung $2y=0=f'(x)$ erfüllen darf. Es darf also keine Kurve $f(x)=0=f'(x)$ erfüllen. Wenn nicht weitererwähnt wird in immer die kurze Form verwendet.
 \end{remark}
-
-\begin{example}
-  Sei $E$ mit $y^2=x^5+1184x^3+1846x^2+956x+560$ eine hyperelliptische Kurve des Geschlechtes $2$. Diese Bedingung soll nun überprüft werden.
-  Es gilt $2y$ ist $0$, genau dann wenn $y=0$ ist. Dadurch erhält man einen Punkt $P=(x_1,0)$, genau dann wenn $f(x_1)=0$ ist. Für die partielle Ableitung von $x$ gilt, $f'(x)=5x^4+1549x^2+1689x+956$. Es erfüllt keine Wurzel von $f$ gleichzeitig $f'$ erfüllt.
-
-  Allgemein $f'$ wird $0$ als Wurzel von $x_1$ von $f$, genau dann wenn $x_1$ ist eine vielfache Nullstelle von $f$. Für ungerade Charakteristik ist die Gleichung $y^2=f(x)$ eine nichtsinguläre und damit hyperelliptische Kurve, wenn $f$ keine mehrfachen Nullsten besitzt.
-\end{example}
-
-
-
-
-
-\cite[S.3]{Menezes96}
-\begin{lemma}
-  Sei $C$ eine hyperelliptische Kurve über $K$ wie in der Definition.
-  \begin{enumerate}
-    \item Wenn $h(u)=0$, dann ist $\operatorname{char}(K)\neq 2$
-    \item Wenn $\operatorname{char}(K)\neq 2$, dann transformiert der Variablenwechsel $u\rightarrow u, v\rightarrow(v-h(u)/2)$ die Kurve $C$ zu der Form $v^2=f(u)$ mit $\deg_u(f)=2g+1$. (Diese Schreibweise einführen oder entfernen)
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  In \cite[S.3--4]{Menezes96}
-\end{proof}
-
-Sei $L$ eine Körpererweiterung von $K$. Die Menge aller $L$-rationalen Punkte der Kurve $C$ besteht aus den affinen Punkten, deren
-Koordinaten in $L$ liegen, sowie dem Punkt im Unedlcihen der mit $\mathcal{O}=\infty$ bezeichnet wird
+\cite[S. 408]{Washington08}
+Sei $L/K$ eine Körpererweiterung. Die Menge der $L$-rationalen Punkte ist dann gegeben durch
 \[
-  C(L)=\{(x,y)\in L\times L\mid y^2+h(x)y=f(x)\}\cup\{\mathcal{O}\}.
+  C(L)=\{(x,y)\in L^2\mid y^2+h(x)y=f(x)\}\cup\{\infty\}.
 \]
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.4\textwidth]{images/hyp_elip_curve_1.png}
-  \caption{Hyperelliptische Kurve mit $y^2=x^5-3x^3+4x$ über $\mathbb{R}$.\\
-    {\footnotesize Quelle: Eigene Darstellung mit GeoGebra}}
-\end{figure}
+Das Negative von $P=(x,y)$ ist gegeben durch $\tilde{P}=(x,-y-h(x))$.
+\begin{example}
+  Sei $C:y^2=x^5-5x^3+4x$ eine Kurve über dem Körper $\mathbb{R}$. Es soll nun überprüft werden, ob $C$ die Bedingungen einer hyperelliptischen Kurve erfüllt. Das Polynom $f$ ist nomiert und $h(x)=0$ erfüllt die Bedinung an den Grad. Aus $\deg(f)=5=2g+1$ ergibt sich
+  zunächst $g=2$. Als letzten Schritt soll die Nichtsingularität der Kurve geprüft werden.
+  Hierfür gilt
+  \[
+    2y+h(x)=2y=0
+    \quad\Longrightarrow\quad y=0
+  \]
+  und
+  \[
+    h'(x)y-f'(x)=0
+    \quad\Longleftrightarrow\quad
+    5x^4-15x^2+4=0.
+  \]
+  Da $y=0$ ist, muss für einen singulären Punkt $f(x)=0$ gelten. Es gilt $f(x)=x(x-1)(x+1)(x-2)(x+2)=0$ und damit sind \(x\in\{-2,-1,0,1,2\}\) die möglichen Nullstellen. Das Einsetzen der Nullstellen in $f'(x)$ liefert
+  \[
+    f'(0)=4,\quad f'(\pm1)=-6,\quad f'(\pm2)=24.
+  \]
+  Damit besitzen $f$ und $f'$ keine gemeinsamen Nullstellen. Daraus folgt die Kurve hat keine singulären Punkte, also ist die Kurve eine hyperellitpische Kurve vom Geschlecht $g=2$.
+\end{example}
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.4\textwidth]{images/hyp_elip_curve_2.png}
   \caption{Hyperelliptische Kurve mit $y^2=x^5-5x^3+4x$ über $\mathbb{R}$.\\
-    {\footnotesize Quelle: Eigene Darstellung mit GeoGebra}}
+    {\footnotesize Quelle: Eigene Darstellung mit GeoGebra}}\label{fig:hyperelliptische_kurve_2}
+\end{figure}
+Obwohl hyperelliptische Kurven eine Verallgemeinerung elliptischer Kurven darstellen, lässt sich das geometrische Additionsverfahren elliptischer Kurven nicht unmittelbar übertragen. Bei dem Schnitt einer Geraden durch zwei Punkte einer elliptischen Kurve $E$ und der Kurve $E$ erhält man drei Schnittpunkte. Bei einer hyperelliptischen Kurve der Form $y^2=f(x)$ mit $\deg(f)=5$ entstehen dagegen fünf Schnittpunkte.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.4\textwidth]{images/hyp_elip_curve_2_1.png}
+  \caption{Schnittpunkte von $C:y^2=x^5-5x^3+4x$ und der Gerade durch die Punkte $P_1$ und $P_2$ über $\mathbb{R}$.\\
+    {\footnotesize Quelle: Eigene Darstellung mit GeoGebra}}\label{fig:hyperelliptische_kurve_2_1}
+\end{figure}
+Beim folgenden Beispiel wird gezeigt warum es nicht immer direkt geometrisch ersichtlich ist, dass die Methode nicht anwendbar ist.
+\begin{example}
+  Es wird die Kurve $C:y^2=x^5-3x^3+4x$ über $\mathbb{R}$ betrachtet. Es handelt sich hierbei um eine hyperellitpische Kurve vom Geschlecht $g=2$. Auf der Kurve liegen die Punkte $P_1=(0,0)$ und $P_2=(2,4)$. Die Gerade durch diese Punkte besitzt die Gleichung $y=2x$. Durch Einsetzen in die Kurvengleichung folgt
+  \begin{align*}
+    (2x)^2 & = x^5-3x^3+4x          \\
+    0      & = x^5-3x^3-4x^2+4x     \\
+    0      & = x(x-2)(x^3+2x^2+x-2)
+  \end{align*}
+  Neben den bekannten Nullstellen besitzt das Polynom noch drei weiter Nullstellen über $\mathbb{C}$. Eine der Nullstellen ist reell, wodurch man geometrisch nur einen weiteren Schnittpunkt ausmachen kann, aber es exestieren noch zwei Nullstellen in $\mathbb{C}$. Die Gerade hat also insgesamt fünf Schnittpunkte mit der Kurve. Daher lässt sich das
+  klassische Geraden- und Tangentenverfahren nicht unmittelbar als Punktaddition übertragen.
+\end{example}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.4\textwidth]{images/hyp_elip_curve_1.png}
+  \caption{Hyperelliptische Kurve mit $y^2=x^5-3x^3+4x$ über $\mathbb{R}$.\\
+    {\footnotesize Quelle: Eigene Darstellung mit GeoGebra}}\label{fig:hyperelliptische_kurve_1}
 \end{figure}
 
-\begin{example}
-  Es ist auch möglich hyperellitpische Kurven über endlichen Körper zu formulieren. Sei $C:y^2=x^5+x+1$ eine hyperelliptische Kurve über dem Körper $\mathbb{Z}_{11}$. Es ist hierbei $h(x)=0$, $f(x)=x^5+x+1$
-\end{example}
-\begin{definition}[Ordnung von einer Polynomfunktion in einem Punkt]\label{def:ord-punkt}
+\subsection{Divisoren und Divisorklassengruppe}
+Im Gegensatz zu elliptischen Kurven bilden die Punkte einer hyperelliptischen Kurve mit $g\geq 2$ nicht automatisch eine Gruppe. Eine für kryptographisch nützliche Gruppe muss daher erst konstruiert werden mithilfe der Divisorklassen vom Grad null.
+
+\begin{definition}
+  Der Funktionenkörper von V ist der Quotientenkörper $k(C)=\operatorname{Quot}(k[C])$. Die Elemente $f\in K(V)$ heißen rationale Funktionen auf $C$.
+\end{definition}
+Eine rationale Funktion kann auf der Kurve Nullstellen und Polstellen unterschiedlicher Vielfachheit besitzen. Diese kann mithilfe der Ordnung einer Funktion beschrieben werden.
+\begin{definition}[Ordnung von einer rationalen Funktion]\label{def:ord-punkt}
   Sei $G=a(x)-b(x)y\in \overline{K}[C]$ und $P\in C$. Die Ordnung von $G$ im Punkt $P$ wird durch $\operatorname{ord}_P(G)$ geschrieben und ist wie folgt definiert
   \begin{enumerate}
     \item Wenn $P=(x',y')$ ein endlicher Punkt ist, dann sei $r$ der größte Exponent von $(x-x')$ der sowohl $a(x)$ als auch $b(x)$ dividiert. Es kann dann geschreiben werden $G(x,y)=(x-x')^r (a_0(x)-b_0(x)y)$. Wenn nun $a_0(x')-b_0(x')y*\neq 0$, dann ist $s=0$, ansonsten ist $s$ der größte Exponent von $(x-x')$ der $N(a_0(x)-b_0(x)y)=a_0^2+a_0b_0h-b_0^2f$ teilt. Wenn $P$ ein ordinärer Punkt ist, dann ist $\operatorname{ord}_P(G)=r+s$. Wenn es ein spezieller Punkt ist, dann ist $\operatorname{ord}_P(G)=2r+s$.
@@ -172,57 +185,110 @@ Koordinaten in $L$ liegen, sowie dem Punkt im Unedlcihen der mit $\mathcal{O}=\i
           \]
   \end{enumerate}
 \end{definition}
-
-\subsection{Divisoren}
-\begin{definition}
-  Der Funktionenkörper von V ist der Quotientenkörper $k(V)=\operatorname{Quot}(k[V])$. Die Elemente $f\in K(V)$ heißen rationale Funktionen auf $V$.
+\begin{definition}[Ordnung einer rationeln Funktion]
+  Sei $C$ eine glatte projektive Kurve über einem Körper $K$, $P\in C(\overline K)$ und $\varphi\in\overline K(C)^\times$. Sei $t_P$ ein lokaler Parameter im Punkt $P$.
+  Dann lässt sich $\varphi$ als
+  \[
+    \varphi=t_P^d S
+  \]
+  mit $d\in\mathbb Z$ und einer rationalen Funktion $S$ darstellen, die in $P$ weder verschwindet noch einen Pol besitzt.
+  Die Ordnung von $\varphi$ im Punkt $P$ ist definiert durch
+  \[
+    \operatorname{ord}_P(\varphi)=d.
+  \]
 \end{definition}
-\begin{definition}[Ordnung einer Polynomfunkton an einem Punkt]
-  Sei $G=a(u)-b(u)v\in \overline{K}[C]$ und $P\in C$. Dann ist die Ordnung von $G$ in $P$ definiert durch $\operatorname{ord}_P(G)$ mit
-  \begin{enumerate}
-    \item Wenn $P=(x,y)$ endlich ist, dann ist die Ordnung der führende Koeffizient von $G$.
-    \item Wenn $P=\infty$ dann ist $\operatorname{ord}_P(G)=-\max(2\deg_u(a),2g+1+2\deg_u(b))$.
-  \end{enumerate}
-  \textbf{Noch sinnvoll definieren}
-\end{definition}
-\cite[S.14]{Menezes96}
-Keeping track of the number of zeros and poles of a function or differential
-suggests the concept of divisor, which on a compact Riemann surface is
-simply a formal sum of points-with-multiplicity.
+Der Exponent $d$ gibt die Vielfachheit einer Nullstelle für $d>0$ beziehungsweise die Ordnung einer Polstelle für $d<0$ an.
+\cite[S.23]{Fuelton08}
+\cite[S.24]{Menezes96}
+\cite[S.139]{Hulek12}
+\begin{proposition}[Ordnung am Punkt im Unendlichen]
+  Sei $C$ eine hyperelliptische Kurve mit Geschlecht $g$. Für den Punkt im Unendlichen gilt
+  \[
+    \operatorname{ord}_\infty(x)=-2,
+    \qquad
+    \operatorname{ord}_\infty(y)=-(2g+1).
+  \]
+  Für ein Polynom $v\in k[x]\setminus\{0\}$ folgt daraus
+  \[
+    \operatorname{ord}_{\infty}(v(x))=-2\deg v.
+  \]
+  Da $2g+1$ ungerade und $2\deg v$ gerade ist,
+  haben $y$ und $v(x)$ verschiedene Ordnungen.
+  Somit gilt
+  \[
+    \operatorname{ord}_{\infty}(y-v(x))
+    =\min\{-(2g+1),-2\deg v\}
+    =-\max\{2g+1,2\deg v\}.
+  \]
+\end{proposition}
+\begin{proof}
+  Noch beweisen
+\end{proof}
+Divisoren helfen die Anzahl von Nullstellen und Polen zu indentifizieren.
 \begin{definition}[Divisor]
-  Ein Divisor $D$ auf $C$ ist eine endliche Summe
+  Sei $C$ eine hyperelliptische vom Geschlecht $g$ über $K$. Ein Divisor $D$ auf $C$ ist eine endliche formale Summe
   \[
     D=\sum_{P\in C}m_P P, \quad m_P\in\mathbb{Z}
   \]
-  Der Grad ist definiert durch
+  Der Grad eines Divisors ist definiert durch
   \[
     \deg D = \sum_{P\in C}^{m_P}
   \]
-  Die Ordnung ist definiert durch $operatorname(ord)_P(D)=m_P$
+  Die Ordnung ist definiert durch $\operatorname(ord)_P(D)=m_P$.
 \end{definition}
 \cite[S.16]{Menezes96}
-\cite[S.137--]{Hulek12}
+\cite[S.137--139]{Hulek12}
 \begin{definition}[Divisorgruppe]
-  Sei $C$ eine Kurve über dem Körper $K$. Dann ist die Divisiorgruppe $\operatorname{Div}_C$ von $C$ die freie (eventuell auch noch definieren) abelsche Gruppe, die von Punkten von $C$ erzeugt wird. Ein Element $D\in\operatorname{Div}_C$ wird ein Divisor genannt. Er ist gegeben durch
-  \[
-    \operatorname{Div}_C=\{D\mid D\text{ ist ein Divior auf }C\}
-  \]
-  Zusammen mit der Addition formt die Divisorengruppe eine Gruppe (noch zeigen)
+  Sei $C$ eine hyperelliptische Kurve mit Geschlecht $g$ über dem Körper $K$. Die Menge aller Divisoren auf $C$ bildet unter der koeffizientenweisen Addition eine abelsche Gruppe, die mit $\operatorname{Div}(C)$ bezeichnet wird. Für zwei Divisoren ist die Addition definiert durch
   \[
     D_1+D_2= \sum_{P\in C}(n_P+m_P)P.
   \]
-  Die Menge aller Divisoren vom Grad 0 wird mit $D^0$ bezeichnet und ist eine Untergruppe von $D$(eventuell auch zeigen).
+  Das neutrale Element ist der Nulldivisor $0=\sum_P0(P)$. Der inverse Divisor zu $D$ ist $-D=\sum_P(-m_P)(P)$.
+  Die Menge aller Divisoren vom Grad $0$ wird mit $\operatorname{Div}_C^0$ bezeichnet und ist eine Untergruppe von $\operatorname{Div}$(eventuell noch zeigen).
+\end{definition}
+\begin{example}
+  Sei erneut $C:y^2=x^5-5x^3+4x$ eine hyperelliptische Kurve über $\mathbb{R}$.  Die Punkte $P=(2,0)$ und $Q=(0,0)$ liegen auf $C$. Ein Divisor ist dann zum Beispiel
+  \[
+    D_1=2(2,0)+3(0,0) \quad \text{mit}\quad \deg(D)=2+3=5.
+  \]
+  Ein weiteres Beispiel wäre dann
+  \[
+    D_2=2(2,0)+3(0,0)-5\infty \quad \text{mit}\quad \deg(D)=2+3-5=0
+  \]
+  und damit $D_2\in\operatorname{Div}^0_C$.
+  (vgl. Aus Software und Hardware Implementation of Hypperelliptic Curves S.20-21)
+\end{example}
+\begin{definition}[gcd von Divisoren]
+  Seien $D_1=\sum_{P\in C}m_P P$ und $D_2=\sum_{P\in C}n_P P$ zwei Divisoren. Der größte gemeinsame Teiler von $D_1$ und $D_2$ ist dann definiert als
+  \[
+    \gcd(D_1,D_2)=\sum_{P\in C} \min(m_P,n_P)P-\left(\sum_{P\in C}\min(m_P,n_P)\right)\infty.
+  \]
+  Dabei ist $\gcd(D_1,D_2)\in\operatorname{Div}^0_C$.
 \end{definition}
 \begin{definition}[Hauptdivisior]
   Sei $C$ eine Kurve über dem Körper $K$. Ein Divisor $D\in\operatorname{Div}_C$ heißt Hauptdivisor, wenn eine rationale Funktion $f\in\overline{K}(C)^\times$ existiert, sodass
   \[
-    \operatorname{div}= \sum_{P\in P}\operatorname{ord}_P(f)P.
+    \operatorname{div}(f) = \sum_{P\in P}\operatorname{ord}_P(f)P.
   \]
-  Wenn für die Funktion $f=g/h$ gilt dann ist $\operatorname{div}(f)=\operatorname{div}(h)-\operatorname{div}(h)$.
+  Für zwei von null verschiedene rationale Funktion $g$ und $h$ mit $f=g/h$ gilt dann ist $ \operatorname{div}(f) = \operatorname{div}(g) - \operatorname{div}(h)$.
+
+  Es wird die Gruppe aller Hauptdivisoren auf der Kurve $C$ mit $\operatorname{Princ}_C$ bezeichnet.
 \end{definition}
+
 \cite[S.67]{Cohen06}
 \cite[S.140]{Hulek12}
-Es wird die Gruppe aller Hauptdivisoren auf der Kurve $C$ mit $\operatorname{Princ}_C$ bezeichnet.
+\begin{remark}
+  Es $\operatorname{ord}_P(f)$ die Ordnung dafür, dass $P$ verschwindet. Es gilt dann für
+  \begin{itemize}
+    \item Wenn $\operatorname{ord}_P(f)<0$, dann hat $f$ eine Polstelle der Ordnung $-\operatorname{ord}_P(f)$ bei $P$.
+    \item Wenn $\operatorname{ord}_P(f)=0$, dann ist $f$ nicht null bei $P$.
+    \item Wenn $\operatorname{ord}_P(f)>0$, dann hat $f$ eine Nullstelle der Ordnung $\operatorname{ord}_P(f)$ bei $P$.
+  \end{itemize}
+\end{remark}
+\begin{example}\label{bsp:div-ord-spez-point}
+  Wenn $P=(x_0,y_0)\in C$ ist mit $P\neq \widetilde{P}$, dann gilt $\operatorname{div}(x-x_0)=(P)+(\widetilde{P})-2(\infty)$. Wenn aber $P=\widetilde{P}$ gilt, dann ist $\operatorname{div}(x-x_0)=2P-2\infty$.
+\end{example}
+\cite[S.16]{Menezes96}
 \begin{theorem}
   Sei $C$ eine projektive algebraische Kurve über einem algebraisch abgeschlossenen Körper $\overline{K}$ und $G\in\overline{K}(C)^\times$. Dann hat $G$ eine endliche Anzahl an Nullstellen und Polen. Außerdem gilt $\sum_{P\in C}\operatorname{ord}_P(G)=0$.
 \end{theorem}
@@ -235,34 +301,46 @@ Für den Beweis werden noch ein paar mathematische Werkzeuge benötigt. Sei $G(x
   geschrieben werden. Jede Nullstelle $x_i$ hat auf der hyperelliptischen Kurve die
   Nullstellenordnung $2$. Daher gilt \( \sum_{P\neq\infty}\operatorname{ord}_P(N(G))=2n\). Es folgt dann mit $N(G)=G\overline{G}$ und der Additivität der Ordnung, dass
   \[
-  2n=
-  \sum_{P\neq\infty}\operatorname{ord}_P(G)
-  +
-  \sum_{P\neq\infty}\operatorname{ord}_P(\overline G).
+    2n=
+    \sum_{P\neq\infty}\operatorname{ord}_P(G)
+    +
+    \sum_{P\neq\infty}\operatorname{ord}_P(\overline G).
   \]
   Wegen Anwenden Lemma~\cite[S~15, Lemma 28]{Menezes96} gilt \(\sum_{P\neq\infty}\operatorname{ord}_P(G)=\sum_{P\neq\infty}\operatorname{ord}_P(\overline G)\). Damit gilt dann
   \[
-  \sum_{P\neq\infty}\operatorname{ord}_P(G)=n.
+    \sum_{P\neq\infty}\operatorname{ord}_P(G)=n.
   \]
   Es gilt dann im Punkt am Unendlichen \(\operatorname{ord}_P(G)=-\deg(G)=-n\). Dann folgt insgesamt
   \begin{align*}
-    \sum_{P\in C}\operatorname{ord}_P(G) &= \sum_{P\neq \infty}\operatorname{ord}_P(G)+\operatorname{ord}_P\infty(G)\\
-    &= n-n\\
-    &= 0.
+    \sum_{P\in C}\operatorname{ord}_P(G) & = \sum_{P\neq \infty}\operatorname{ord}_P(G)+\operatorname{ord}_P\infty(G) \\
+                                         & = n-n                                                                      \\
+                                         & = 0.
   \end{align*}
 \end{proof}
+\textbf{Todo: Nochmal überarbeiten}
 \cite[S.15]{Menezes96} und \cite[S.~97]{Fuelton08}
 \begin{remark}
   Damit ist dann auch der Divisor einer rationalen Funktion $(f)$ eine formale Summe und es gilt $\deg(\operatorname{div}(f))=0$.
 \end{remark}
 \begin{example}
-  Sei $C:y^2-5x^3+4x$ eine hyperelliptische Kurve und $f(x,y)=y$. Dann berechnet man die Schnittpunkte der Kurve $C$ mit $f$, dass ergibt die Schnittpunkte
+  Sei $C:y^2=x^5-5x^3+4x$ eine hyperelliptische Kurve über $\mathbb{R}$ und $f(x,y)=y$ eine rationale Funktion. Dann berechnet man die Schnittpunkte der Kurve $C$ mit $f$, dass ergibt die Schnittpunkte
   \[
     P_1=(-2,0),P_2=(-1,0),P_3=(0,0), P_4=(1,0), P_5=(2,0).
   \]
-  Die Funktion $f$ besitzt an jedem Punkt eine Nullstelle erster Ordnung. Aufgrund der Definition der Kurve besitzt $f$ eine Polstelle fünfter Ordnung am Punkt im Unendlichen. Daher gilt
+  Die Funktion $f$ besitzt an jedem Punkt nur einfache Nullstellen und daher gilt $ \operatorname{ord}_{P_i}(y)=1$ für $1\leq i \leq 5$. Die Funktion $y$ besitzt keine weiteren Nullstellen und hat ihre einzige Polstelle bei $\infty$, wobei
   \[
-    \div(f)=(P_1)+(P_2)+(P_3)+(P_4)+(P_5)-5(\infty).
+    \operatorname{ord}_{\infty}(y)=-(2g+1)=-5.
+  \]
+  Daher ist
+  \[
+    \operatorname{div}(f)=(P_1)+(P_2)+(P_3)+(P_4)+(P_5)-5(\infty).
+  \]
+  Daher ist der Hauptdivisor definiert durch
+  \[
+    \operatorname{div}(f)
+    =\sum_{i=1}^{5}(P_i)-5(\infty),
+    \qquad
+    \deg\bigl(\operatorname{div}(f)\bigr)=5-5=0.
   \]
   \begin{figure}[htbp]
     \centering
@@ -271,125 +349,323 @@ Für den Beweis werden noch ein paar mathematische Werkzeuge benötigt. Sei $G(x
       {\footnotesize Quelle: Eigene Darstellung mit GeoGebra}}
   \end{figure}
 \end{example}
+
 \begin{definition}[Divisorklassengruppe und Jacobische]
-Sei $C$ eine glatte projektive Kurve. Dann ist die Divisorklassengruppe von $C$ definiert durch
+  Die Divisorklassengruppe von $C$ ist definiert durch
   \[
-  \operatorname{Cl}_C=\frac{\operatorname{Div}_C}{\operatorname{Princ}_C}.
+    \operatorname{Pic}_C=\frac{\operatorname{Div}_C}{\operatorname{Princ}_C}.
   \]
-  Die Jacobische von $C$ ist dann die Gruppe der Divisorklassen vom Grad null, also
+  Die Gruppe der Divisorklassen vom Grad null wird als Jacobische bezeichnet und ist gegeben durch
   \[
-  \operatorname{Jac}_C=\frac{\operatorname{Div}^0_C}{\operatorname{Princ}_C}.
+    \operatorname{Jac}_C=\operatorname{Pic}^0_C=\frac{\operatorname{Div}^0_C}{\operatorname{Princ}_C}.
   \]
-  Seien nun $D_1,D_2\in \operatorname{Div}_C^0$ dann schreibt man für zwei linear Äquivalente Divisoren $D_1\equiv D_2$, wenn $D_1-D_2\in \operatorname{Pic}$ für ein $f\in K$
+  Zwei Divisoren $D_1,D_2$ heißen linear äquivalent, wenn
+  \[
+    D_1-D_2\in\operatorname{Princ}(C)
+  \]
+  gilt. Man schreibt $D_1\equiv D_2$.
+
+  Die Addition der Divisorklassen ist definiert durch
+  \[
+    [D_1]+[D_2]=[D_1+D_2].
+  \]
 \end{definition}
 \cite[S.17]{Menezes96}
-Wie man sieht kann man mit $\operatorname{div}(f)$ die Schnittpunkte der Funktion $f$ und der Kurve $C$ zählen. Zwei Vektoren sind linear Äquivalente Divisoren, wenn $D'=D+\div(f)$ für ein $f\in K$. Dann schreibt man $D'\equiv D$. Im folgenden ist $D'$ der linear äquivalente Divisor zu $D$.
-
-Es ist dann $\operatorname{div(v)}=(S)+(R)-2\infty$ die vertikale Line mit der Spiegelung.
-
-$\operatorname{div}(l/v)=(P)+(Q)-(R)-(\infty)$
-
-
-\begin{definition}
-  Sei $C$ eine Kurve, dann ist ihre Divisorklassengruppe definiert durch
+\begin{remark}
+  Da jeder Hauptdivisor den Grad $0$ hat, indzuziert die Gradfunktion einen Homorphismus
   \[
-    \operatorname{Cl}(C) = \operatorname{Div}C/~.
+    \deg: \quad \operatorname{Pic}_C\longrightarrow \mathbb{Z}.
   \]
+  Da die Jacobische Varietät $\operatorname{Pic}^0_C$ der Kern des Homorphismuses ist, besitzt sie eine Gruppenstruktur. Daher kommt auch die Bezeichnung Jacobische Varietät und dass $\operatorname{Pic}_C$ eine $g$-dimensionale ablesche Varitetät ist, also eine projektive Varietät mit der Strutkur einer abelschen Gruppe.
+
+  Die Dimension $g$ von $\operatorname{Jac}_C$ ist das Geschlecht der Kurve $C$. Über dem Grundkörper $\mathbb{C}$ ist dies identisch mit dem topologischen Geschlecht, also die Anzahl der Löcher die $C$ in ihrer Riemannfläche hat.
+\end{remark}
+\cite[S.78]{Cohen06} und \cite[S.149]{Hulek12}
+\cite[S.141]{Hulek12}
+
+
+
+\subsection{Reduzierte Divisoren und Arithmetik auf der Jacobischen}
+
+Die Elemente der Jacobischen $\operatorname{Jac}_C(K)$ werden durch Divisorklassen vom Grad null berschrieben. Die Addition dieser Klassen ist zwar durch die Addition von Divisoren definiert, jedoch ist diese Darstellung nicht unmittelbar für effiziente Berechnungen geeignet, denn die Anzahl der im Divisor auftretenden Punkte kann bei mehrfacher Addition stark wachsen. Daher werden für eine effiziente Berechnung der Gruppenoperation Elemente benötigt, die in ihrere Darstellung beschränkt sind. Im Folgenden werden zunächst reduzierte Divisoren eingeführt und gezeigt wie diese geometrisch wirken und wie sie durch die Mumford Darstellung und Cantors Algorithmus algebraisch umgesetzt werden.
+
+\begin{definition}[Semi-reduzierte reduzierte Divisoren]
+  Sei $C$ eine hyperelliptische Kurve vom Geschlcht $g$. Ein Divisor $D\in\operatorname{Div}^0_C$ vom Grad $0$ der Form $D=\sum_{P\in C}m_P P-(\sum_{P\in C}m_P)\infty\in \operatorname{Div}_C^0$ wird semi-reduziert gennant, wenn folgenden Bedingungen für alle $P\in C$ erfüllt sind.
+  \begin{enumerate}[label=(\roman*), widest=iv, leftmargin=*]
+    \item $m_P\geq 0$.
+    \item Wenn $P\neq \tilde{P}$ und $m_P>0$, dann gilt $m_{\widetilde{P}}=0$.
+    \item Wenn $P= \tilde{P}$ und $m_P>0$ gilt, dann ist $m_P=1$.
+  \end{enumerate}
+  Ein semi-reduzierter Divisor $D$ wird reduziert genannt, wenn zusätzlich noch gilt
+  \begin{enumerate}[resume, label=(\roman*), widest=iv, leftmargin=*]
+    \item \(\displaystyle \sum_{P \in C_f} m_P \leq g\).
+  \end{enumerate}
 \end{definition}
-\begin{lemma}
-  Die Hauptdivisoren bilden eine Untergruppe und daher ist die Divisorenklassengruppe $\operatorname{Cl}(C)$ eine abelsche Gruppe.
+\cite[S. 259]{Jacobsen04}
+
+\begin{definition}[Träger eines Divisiors]
+  Sei $D=\sum_{P\in C}m_P P$ ein Divisor. Dann ist der Support des Divisors die Gruppe $\operatorname{supp}(D)=\{P\in C\mid m_P\neq 0\}$.
+\end{definition}
+Die geomtrische Bedeutung der semi-reduzierten Darstellung lässt sich mithilfe der Funktion $x-a$ erklären. Für einen affinen Punkt $P=(x_0,y_0)$ gilt
+\begin{equation}\label{eq:hyperelliptic-pair}
+  \operatorname{div}(x-x_0)=(P)+(\widetilde P)-2(P_\infty).
+\end{equation}
+Wenn nun $P=\widetilde P$ gilt, dann ergibt sich entsprechend $2(P)-2(P_\infty)$. Da Hauptdivisoren die Divisorklasse nicht verändern, können Paare $P,\widetilde P$ entfernt und die Darstellung dadurch reduziert werden.
+
+\begin{lemma}\label{theo:existenz-semi-red-div}
+  Sei $C$ eine hyperelliptische Kurve. Dann exestiert für jeden Divisor $D\in \operatorname{Div}^0$ ein semi-reduzierter Divisor $D_1\in\operatorname{Div}_C^0$, sodass $D\equiv D_1$ gilt.
 \end{lemma}
 \begin{proof}
-  Noch einfügen Aussage auch aus \cite[S.141]{Hulek12} hier aber kein lemma.
-\end{proof}
-\cite[S.141]{Hulek12}
-Jeder Hauptdivisor hat den Grad 0. Erzeugt die Gradfuntion einen Homorphismus
-\[
-  \deg:Cl(C) \rightarrow \mathbb{Z}
-\]
-\cite[S.149]{Hulek12}
-
-
-\subsection{Divisorklasse und reduzierte Divisoren}
-Es soll nun gezeigt werden wie man analog wie bei elliptischen Kurven die Addition auf der Gruppe der hyperellitpischen Kurve berechnet. Sind das reduzierte Divisoren?
-\begin{definition}[Reduzierter Divisior]
-  Ein reduzierter Divisor ist $D=\sum m_iP_i-\sum m_i\infty$, wobei $m_i\geq 0$ und alle $P_i$ endliche Punkte sind, für die gilt $m_P\neq 0$ .mit $\sum m_i\leq g$ und dabei ist $g$ das Geschlecht von $C$
-\end{definition}
-\cite[S.17]{Menezes96}
-Es soll nun betrachtet werden wie die Addition zweier Divisoren auf einer hyperelliptischen Kurven abläuft. Sei dafür $C:y^2=x^5-5x^3+4x+1$ auf dieser liegen die Punkte $P_1=(-2,0),P_2=(-1,0),P_3=(0,0), P_4=(1,0)$, durch diese werden die zwei Divisoren $D_1=(P_1)+(P_2)-2(\infty)$ und $D_2=(P_3)+(P_4)-2(\infty)$. Es kann dann die Summe aus beiden Divisoren gebildet werden $D=D_1+D_2=\sum_{i=1}^{4}(P_i)-4(\infty)$.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.4\textwidth]{images/div_add_1.png}
-  \caption{Hyperelliptische Kurve mit $y^2=x^5-3x^3+4x+1$ über $\mathbb{R}$.\\
-    {\footnotesize Quelle: Eigene Darstellung mit GeoGebra}}
-\end{figure}
-Durch diese vier Punkte wird ein kubisches Polynom gelegt, dass durch die Funktion $f(x,y)= -\frac{4}{5}x^3+\frac{16}{5}x+1$ beschrieben wird. Wenn man nun die linke Seite der Kurve $f(x)-f(x,y)^2=0$ rechnet, erhöt man eine Gleichung 6 Grades (hier Variable sinnvoll noch ändern).
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.4\textwidth]{images/div_add_2.png}
-  \caption{Hyperelliptische Kurve mit $y^2=x^5-3x^3+4x+1$ über $\mathbb{R}$ Schnittpunkt mit $f$\\
-    {\footnotesize Quelle: Eigene Darstellung mit GeoGebra}}
-\end{figure}
-Nun hat diese Funktion noch zwei weitere Schnittpunkte mit $C$ nämlich $Q_1=(2,0)$ und $Q_2=(3,-11)$. Durch alle Punkte kann der Hauptdivsior von $f$ beschrieben werden. $\operatorname{div}(f)=\sum_{i=1}^{4}(P_i)+(Q_1)+(Q_2)-6(\infty)$
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.4\textwidth]{images/div_add_3.png}
-  \caption{Hyperelliptische Kurve mit $y^2=x^5-3x^3+4x+1$ über $\mathbb{R}$ Schnittpunkt mit $f$\\
-    {\footnotesize Quelle: Eigene Darstellung mit GeoGebra}}
-\end{figure}
-Durch Spiegelung an der $x$-Achse wie bei den elliptischen Kurven erhält man dann den reduzierten Divisor mit $D\simeq (\overline{Q}_q)+(\overline{Q}_2)-2(\infty)$
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.4\textwidth]{images/div_add_4.png}
-  \caption{Hyperelliptische Kurve mit $y^2=x^5-3x^3+4x+1$ über $\mathbb{R}$ Schnittpunkt mit $f$\\
-    {\footnotesize Quelle: Eigene Darstellung mit GeoGebra}}
-\end{figure}
-
-
-Beispiel basiert von der Idee auf
-\cite{scheidler15}
-
-
-
-
-
-
-
-
-
-Hier noch Abbildung einfügen.
-
-
-
-
-Sei $C$ eine Kurve dann können zwei Divisoren so aussehen.
-\[
-  D_1=2(P)-3(Q) \quad D_2 = 3(Q)+(R)-(S)
-\]
-\[
-  D_1+D_2=2(P)+(R)-(S)
-\]
-Es kann auch Grad 0 erzeugt werden indem
-\[
-  \deg((P)+(Q)-2(\infty))=0
-\]
-
-
-\begin{definition}[Jacobische Varietät]
-  Sei $C$ eine Kurve dann nennt man
+  Sei $D=\sum_{P\in C}m_P P-m(\infty)$ ei ein Divisor vom Grad null. Die Menge aller affinen Punkte wird in drei disjunkte Teilmenge $C_0$, $C_1$ und $C_2$ aufgeteilt, sodass $C_0=\{P\in C\mid P=\tilde{P}\}$ ist und $C_2=\{\widetilde P\mid P\in C_1\}$ und $m_P\geq m_{\widetilde P}$ für alle $P\in C_1$ gelten. Außerdem ist $C_0=\{P\in C\mid P=\tilde{P}\}$. Damit lässt sich $D$ schreiben als
   \[
-    \operatorname{Jac}^0 C= Cl^0(C)=\{D\in \operatorname{Cl}(C)\mid \deg(D) = 0\}.
+    D=\sum_{P\in C_1}m_P (P) + \sum_{P\in C_2}m_P (P) +\sum_{P\in C_O}m_P (P) - m(\infty).
   \]
-  die Jacobische Varietät von $C$ vom Grad $0$.
+  Sei $P=(x_P,y_P)\in C$ ein Punkt dann gilt $P\neq \widetilde{P}$ gilt
+  \begin{align*}
+    \text{Für } P\neq\widetilde{P}: & \quad \operatorname{div}(x-x_P)=(P)+(\widetilde P)-2(\infty) \\
+    \text{Für } P=\widetilde{P}:    & \quad \operatorname{div}(x-x_P)=2(P)-2(\infty).
+  \end{align*}
+  Es kann nun ein neuer Divisor konstruiert werden
+  \[
+    D_1 = D-\sum_{P\in C_2}m_P\operatorname{div}(x-x_P)-\sum_{P\in C_0}\lfloor\frac{m_P}{2}\rfloor \operatorname{div}(x-x_P).
+  \]
+  Es gilt $\sum_{P\in C_2}m_P (\widetilde{P})=\sum_{P\in C_1}m_{\widetilde{P}}(P)$ und damit
+  \[
+    D_1 = \sum_{P\in C_1}m_P(P) -\sum_{P\in C_2}m_P(\widetilde{P})+\sum_{P\in C_0}\left(m_P-2\left\lfloor\frac{m_P}{2}\right\rfloor\right)(P)-m_1(\infty)
+  \]
+  mit $ m_1=m-2\sum_{P\in C_2}m_P-2\sum_{P\in C_0} \left\lfloor\frac{m_P}{2}\right\rfloor$. Da $D_1-D$ eine Linearkombination von Hauptdivisoren ist, gilt $D_1-D\in\operatorname{Princ}_C \Longrightarrow D\equiv D_1$.
+
+  Wegen $m_P\geq m_{\widetilde P}$ sind die Koeffizienten der Punkte aus $C_1$ nichtnegativ. Außerdem gilt für jeden Punkt $P=\widetilde{P}\in C_0$, dass $m_P-2\left\lfloor\frac{m_P}{2}\right\rfloor\in\{0,1\}$. Daher erfüllt $D_1$ alle Bedingungen eines semi-reduzierten Divisors.
+\end{proof}
+\cite[S.17]{Menezes96}
+\begin{lemma}\label{theo:existenz-semi-red-div}
+  Für jeden Divisor $D\in\operatorname{Div}^0_C$ exestiert ein eindeutig reduzierter Divisor $D_1$, sodass $D\equiv D_1$ gilt.
+\end{lemma}
+Für den Beweis muss noch der Begriff der Norm eines Divisor eingeführt werden. Für einen Divisor $D=\sum_{P\in C}m_P P$ ist sie definiert als $|D|=\sum_{P\in C\setminus\{\infty\}}|m_P|$. Dadurch gilt dann auch für jeden semi-reduzierten Divisor $D_1$ nach dem Lemma~\ref{theo:existenz-semi-red-div} $|D_1|\leq |D|$.
+\begin{proof}\label{theo:existenz-red-div}
+  Sei $D'$ ein semi-reduzierter Divisor mit $D'\equiv D$ und $|D'|\leq |D|$, so wie im Beweis von Theorem~\ref{theo:existenz-semi-red-div} erzeugt. Wenn nun $|D'|\leq g$, dann ist $D'$ direkt reduziert und der Beweis ist abgeschlossen. Sei daher $|D'|>g$. Es werden nun $g+1$ Punkte $P_1, \dots P_{g+1}$ endliche Punkte aus dem positiven Anteil von $D'$ gewählt. Diese tretten höchstens ihrer Vielfachheit in $D'$ auf.
+
+  Durch Interpolation ist es dann möglich ein Polynom $v(x)$ mit $\deg v\leq g$ zu bilden, sodass die Funktion $v(x)-y$ an den ausgewählten Punkte mit den zugehörigen Vielfachheiten verschwindet. Wegen \(\operatorname{ord}_{P_\infty}(y)=-(2g+1)\) und \(\operatorname{ord}_{P_\infty}(v(x))\geq -2g\) besitzt $v(x)-y$ am Punkt im Unendlichen einen Pol der Ordnung $2g+1$. Damit gilt Dann
+  \[
+    \operatorname{div}(v(x)-y)=\sum_{i=1}^{g+1}n_{P_i}(P_i)+\sum_{i=1}^{g}Q_i-(2g+1)(\infty).
+  \]
+  Subtrahiert man nun den Hauptdivisor von $D'$ erhält man
+  \[
+  D''=D'-\operatorname{div}(v(x)-y).
+  \]
+  Da es sich um einen Hauptdivisorhandelt gilt $D''\equiv D'\equiv D$ und $|D''|<|D|$. Nach erneuter Anwendung von Lemma~\ref{theo:existenz-semi-red-div} existiert ein weiterer semi-reduzierter Divisor $D'''\equiv D''$ mit $|D'''|\leq |D''|$. Nachdem man diesen Prozess endlich oft wiederholt, erhält man einen semi-reduzierten Divisor $D_1$ mit $|D_1|\leq g$, der somit reduziert ist. 
+
+  Angenommen es exestieren zu dem Divisor $D$ zwei reduzierte Divisoren $D_1$ und $D_2$ mit $D_1\equiv D_2$ und $D_1\neq D_2$. Sei $D_3$ ein semi-reduzierter Divisor mit $D_3\equiv D_1-D_2$. Da $D_1\neq D_2$ ist, muss ein Punkt exestieren mit $\operatorname{ord}_P(D_1)\neq \operatorname{ord}_P(D_2)$. Angenommen es gilt $\operatorname{ord}_P(D_1)=m_1\geq 1$, dann gibt es drei Fälle.
+  \begin{enumerate}
+    \item Seien $\operatorname{ord}_P(D_2)=0$ und $\operatorname{ord}_{\widetilde{P}}(D_2)=0$. Dann wäre $\operatorname{ord}_P(D_3)=\operatorname{ord}_P(D_1-D_2)=m_1-0=m_1\geq 1$.
+    \item Sei $\operatorname{ord}_P(D_2)=m_2$ mit $1\leq m_2<m_1$. Dann wäre $\operatorname{ord}_P(D_3)=(m_1-m_2)\geq 1$.
+    \item Sei  $\operatorname{ord}_{\widetilde{P}}(D_2)=m_2$ mit $1\leq m_2\leq m_1$. Dann wäre $\operatorname{ord}_P(D_3)=(m_1+m_2)\geq 1$.
+  \end{enumerate}
+  In allen drei Fällen ist aber $\operatorname{ord}_P(D_3)\geq 1$ und damit $D_3\neq 0$. Dann gilt mit der Dreiecksungleichung
+  \[
+  |D_3|\leq |D_1-D_2|\leq |D_1|+|D_2|\leq g+g=2g.
+  \]
+  Sei nun $z$ eine rationale Funktion mit $\div(z)=D_3$. Aus $D_1\equiv D_2$ und $D_3\equiv D_1-D_2$ folgt $D_3$ ein Hauptdivisor und damit muss die Funktion $z$ exestieren. Da $D_3$ semi-reduziert ist, besitzt $z$ keine Polstellen. Nach~\cite[S. 21, Lemma 46]{Menezes96} lässt sich $z$ daher als Polynomfunktion $z=a(x)+b(x)y$ mit $a,b\in\overline{K}[x]$ schreiben. Wegen $|D_3|\leq 2g$ besitzt $G$ am Punkt im Unendlichen einen Pol von höchstens Ordnung $2g$. Da aber $\deg_{\infty}(y)=2g+1$ und $\deg(v)=|D_3|\leq 2g$ ist muss $b(x)=0$ sein. 
+
+  Angenommen $\deg a\geq 1$. Dann besitzt $a(x)$ über $\overline K$ eine Nullstelle $x_0$. Sei $P=(x_0,y_0)$ ein Punkt auf $C$. Wenn nun $P\neq \widetilde{P}$ gilt, dann sind sowohl $P$ als auch $\widetilde{P}$ Nullstellen von $z$, dadurch würde sowohl $m_P>0$ als auch $m_{\widetilde{P}}>0$ gelten. Dies ist ein Widerspruch zu der Tatsache wäre, dass $D_3$ semi-reduziert ist. Gilt dagegen $P=\widetilde{P}$, dann besitzt $z$ dort eine Nullstelle mindestens der Ordnung $2$, dass wäre wieder ein Widerspruch zur Tatsache, dass $D_3$ semi-reduziert ist. Somit muss $\deg a=0$ sein und damit ist die Funktion $z$ konstant mit $D_3=\operatorname{div}(z)=0$. Dies widerspricht der Annahme $D_3\neq 0$ und muss ein eindeutiger reduzierter Divisor exestieren.
+\end{proof}
+Beweis aus \cite[S.19--20]{Menezes96}
+Es ist also möglich die Elemente der Jacobischen eindeutig durch reduzierte Divisoren darzustellen. Das Beispiel soll nun geometrisch veranschalichen wie die Addition über $\mathbb{R}$ abbläuft.
+\begin{example}
+  Sei $C:y^2=x^5-5x^3+4x+1$ eine hyperelliptische Kurve vom Geschlecht $g=2$ über $\mathbb{R}$. Auf $C$ liegen die vier Punkte
+  \begin{align*}
+    P_1 & =(-2,1), & P_2=\left(\frac{-23-\sqrt{209}}{32},\frac{-1333-115\sqrt{209}}{2048}\right), \\
+    P_4 & =(0,1),  & P_3=\left(\frac{-23+\sqrt{209}}{32},\frac{-1333+115\sqrt{209}}{2048}\right).
+  \end{align*}
+  Mit diesen werden die beiden reduzierten Divisoren
+  \[
+    D_1=(P_1)+(P_2)-2(\infty)$  \quad \text{und}\quad $D_2=(P_3)+(P_4)-2(\infty)
+  \]
+  gebildet. Ihre Summe $D=D_1+D_2=\sum_{i=1}^{4}(P_i)-4(\infty)$ ist semi-reduziert, aber wegen $\sum_{P\in C}m_P=4 >2=g$ nicht reduziert.
+  \begin{figure}[h]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/div_add_1.png}
+    \caption{Die vier Punkte $P_1,\ldots,P_4$ auf der hyperelliptischen Kurve.\\
+      {\footnotesize Quelle: Eigene Darstellung mit GeoGebra}}\label{fig:div_add_1}
+  \end{figure}
+  Um einen linear äquivlanten reduzierten Divisor zu bestimmen, wird zunächst durch die vier Punkte interpoliert. Dadurch erhält man das Polynom dritten Grades$v(x)= -\frac{4}{5}x^3+\frac{16}{5}x+1$. Die Schnittpunkte des Graphen $y=v(x)$ mit $C$ sind die Nullstellen von ${v(x)}^2-f(x)=0$. Durch Faktoriserung erhält man $ v(x)^2-f(x)=\frac1{25}x(x+2)(x-2)(x-3)(16x^2+23x+5)$. Durch Lösen der Gleichung erhält man neben den vier bereits bekannten Punkten noch zwei weitere Schnittpunkte $Q_1=(2,1)$ und $Q_2=(3,-11)$.
+  \begin{figure}[h]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/div_add_2.png}
+    \caption{Graph des Interpolationspolynoms $v$ und die Kurve $C$.\\
+      {\footnotesize Quelle: Eigene Darstellung mit GeoGebra}}\label{fig:div_add_2}
+  \end{figure}
+  Die rationale Funktion $\varphi(x,y)=y-v(x)$ besitzt an den sechs Schnittpunkten einfache Nullstellen. Da am Punkt im Unendlichen $\operatorname{ord}_{P_\infty}(y)=-(2g+1)=-5$ und $\operatorname{ord}_{P_\infty}(x)=-2$ gelten, folgt wegen $\deg v=3$ $\operatorname{ord}_\infty(\varphi)==-6$. Damit besitzt $\varphi$ den Hauptdivisior
+  \[
+    \operatorname{div}(\varphi)=\sum_{i=1}^{4}(P_i)+(Q_1)+(Q_2)-6(\infty).
+  \]
+  Durch Subtraktion des Hauptdivisors von der ursprünglichen Summe liefert $D-\operatorname{div}(\varphi)=-(Q_1)-(Q_2)+2(\infty)$, also gilt $ D\equiv -(Q_1)-(Q_2)+2(\infty)$.
+  \begin{figure}[h]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/div_add_3.png}
+    \caption{Die beiden zusätzlichen Schnittpunkte $Q_1=(2,1)$ und $Q_2=(3,-11)$.\\
+      {\footnotesize Quelle: Eigene Darstellung mit GeoGebra}}\label{fig:div_add_3}
+  \end{figure}
+  Für die Kurve $C$ gilt $\widetilde{Q}=(x_Q,-y_Q)$ und es gilt $-(Q)+(P_\infty)\sim (\widetilde Q)-(P_\infty)$. Daher ist $D\equiv (\widetilde Q_1)+(\widetilde Q_2)-2(P_\infty)$ mit $\widetilde{Q}_1=(2,-1), \widetilde{Q}_2=(3,11)$. Somit ergibt sich der reduzierte Divisor $D_r=(\widetilde Q_1)+(\widetilde Q_2)-2(\infty)$. Da er alle Bedingungen an einen reduzierten Divisor einhält, kann die Summe der beiden Divisorklassen durch
+  \[
+    [D_1]+[D_2]=[D_r]
+  \]
+  repräsentiert werden.
+  \begin{figure}[h]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/div_add_4.png}
+    \caption{Die Spiegelpunkte $\widetilde Q_1$ und $\widetilde Q_2$.\\
+      {\footnotesize Quelle: Eigene Darstellung mit GeoGebra}}\label{fig:div_add_4}
+  \end{figure}
+\end{example}
+Beispiel orientiert sich an \cite[S.11]{scheidler15}
+Das Beispiel zeigt die wesentliche Schritte der Reduktion. Es wäre aber für die tatsächliche Berechnung unpraktisch alle Punkte und Schnittpunkte einzeln zu bestimmen. Daher wird die Mumford-Darstellung eingeführt.
+\cite[S.307]{Cohen06}
+\begin{theorem}[Mumford Darstellung]
+  Sei $C:y^2+h(x)y=f(x)$ eine hyperelliptische Kurve vom Geschlecht $g$ mit den gleichen Bedingungen wie bisher. Dann kann jede Divisorklasse über $K$ durch ein eindeutiges Paar $(u,v)\in K[x]^2$ an Polynomen beschrieben werden mit
+  \begin{enumerate}
+    \item $u$ ist normiert,
+    \item $\deg v<\deg u \leq g$,
+    \item $u \mid v^2+vh-f$.
+  \end{enumerate}
+  Das neutrale Element wird durch $(1,0)$ dargestellt.
+\end{theorem}
+\begin{proof}
+  Theorem 42 in \cite{Menezes96} oder \cite[S.415]{Washington08}
+\end{proof}
+Sei $D=\sum_{i=1}^{r}(P_i)-r(\infty)$ mit $P_i\neq \infty$ und $P_i\neq \widetilde{P}_j$ für $i\neq j$ und $r\leq g$. Setze $P_i=(x_i,y_i)$, dann können die Polynome der Mumford Darstellung repräsentiert werden durch
+\[
+  u=\prod_{i=1}^{r}(x-x_i)
+\]
+und $P_i$ in Abhängigkeit von seiner Vielfachheit $m_{P_i}$
+\[
+  \left(\frac{d}{dx}\right)^j[v(x)^2+v(x)h(x)-f(x)]_{|x=x_i}=0,\quad \text{für } 0\leq j\leq m_{P_i}-1.
+\]
+Das Theorem sorgt durch seine erste Bedingung dafür, dass jede Klasse durch einen reduzierten Divisor dargstellt werden kann. Der zweite Punkt sorgt dafür, dass für alle Punkte $P_i=(x_i,y_i)$ aus $D$ ein $u(x_i)=0$ exestiert und die dritte Bedingung sorgt dafür, dass ein $v(x_i)=y_i$ mit der zugehörigen Multiplizität des Punktes exestiert.
+\begin{example}
+  Sei $C:y^2=x^5-5x^3+4x+1$ eine hyperelliptische Kurve über $\mathbb{R}$. Auf ihr liegen die Punkte $P_1=(-2,1), P_2=(1,1)$ und $P_3=(3,11)$. Aus den Punkten werden die reduzierten Divisoren $D_1=2(P_1)-2\infty$ und $D_2=(P_3)+(P_4)-\infty$ gebildet. Um $u(x)$ zu bestimmen werden die $x$-Koordinaten des Divisors als Nullstellen des Polynoms verwendet, dadurch erhält man $u_1(x)=(x+2)^2=x^2+4x+4$. Das Polynom $v_1(x)$ soll durch die Punkte interpolieren und dadurch die Gleichung $y^2=f(x)$ erfüllen. Durch Differenzieren erhält man
+  \begin{align*}
+    \frac{d}{dx}[v^2(x)-f(x)]_{|x=x_i} & =0                \\
+    \frac{dy}{dx}_{|x=x_i}             & =\frac{f'(x)}{2y} \\
+    \frac{dy}{dx}_{|x=x_i}             & =\frac{24}{2}=12
+  \end{align*}
+  Daraus folgt für $v(x)=ax+b$ mit
+  \begin{align}
+    v_1(-2)=-2a+b=1 \\
+    v_1'(-2)=a=12,
+  \end{align}
+  dass $v_1(x)=12x+25$ gilt. Für $D_2$ gilt, dass $u_2(x)=(x-1)(x-3)=x^2-4x+3$ und für $v_2(x)$ gilt
+  \begin{align*}
+    v_2(1)=a+b  & =1  \\
+    v_2(3)=3a+b & =11
+  \end{align*}
+  und daraus folgt $v_2(x)=5x-4$. Damit ergiben sich die Mumford Paare
+  \begin{align}
+    (u_1,v_1) & =(x^2+4x+4,12x+25) \\
+    (u_2,v_2) & =(x^2-4x+3,5x-4).
+  \end{align}
+  Beide erfüllen die Bedingungen aus dem Theorem.
+\end{example}
+Auf den Mumforddarstellung können nun Operationen in $K[x]$ durchgeführt werden, dadurch lassen sich effizient Gruppenoperationen der Divisorklassen auf diesen umsetzen. Nun kann Cantors Algorithmus genutzt werden um die Summe von zwei Divisoren $D_1$ und $D_2$ zu berechnen. Cantors Algorithmus führt die Gruppenoperation in zwei Phasen durch. Die Komposition liefert einen semi-reduzierten Divisor und die Reduktion bestimmt dann einen eindeutigen reduzierten Divisor.
+\begin{theorem}[Cantors Komposition]
+  Sei $C:y^2+h(x)y=f(x)$ eine hyperelliptische Kurve und $D_1=\gcd(\operatorname{div}(u_1),\operatorname{div}(v_1))$ und $D_2=\gcd(\operatorname{div}(u_2),\operatorname{div}(v_2))$ über dem Körper $K$. Der Algorithmus zur Addition von $D_1+D_2$ läuft wie folgt abelsche
+  \begin{enumerate}
+    \item Nutze den Euklidischen Algorithmus um $d_1=\gcd(u_1,u_2)$ und $d_1=e_1u_1+e_2u_2$ zu berechnen.
+    \item Nutze nochmal den Euklidischen Algorithmus um $d=\gcd(d_1,v_1+v_2)$ und $d=h_1u_1+h_2u_2+h_3(v_1+v_2)$.
+    \item Berechne $u=\frac{u_1u_2}{d^2}$.
+    \item Berechne $v=\frac{h_1u_1v_2+h_2u_2v_1+h_3(v_1v_2+f)}{d}\bmod u$.
+  \end{enumerate}
+  Man erhält dann als Ausgabe einen Semi-reduzierten Divisor $D=[u,v]$ mit $D\equiv D_1+D_2$.
+\end{theorem}
+\begin{proof}
+  In~\cite[S.97]{Cantor87}
+\end{proof}
+Um nun einen reduzierten Divisor zu erhalten muss noch die Reduktion durchgeführt werden.
+\begin{definition}[Cantors Reduktion]
+  Sei $D=\gcd(\operatorname{div}(u),\operatorname{div}(v))$ ein semi-reduzierter Divsior. Dann läuft der Algorithmus um $D$ zu reduzieren wie folgt ab
+  \begin{enumerate}
+    \item Sei $u'=\frac{f-vh-v^2}{u}$ und $v'=(-h-v)\bmod u'$.
+    \item Wenn $\deg u'> g$, dann setze $u=u'$ und $v=v'$ und wiederhole Schritt 1.
+    \item Normiere $u'$.
+  \end{enumerate}
+  Als Ausgabe erhält man den reduzierten Divisor $D'=(u',v')$ mit $D\equiv D'$.
 \end{definition}
-Die Dimension $g$ von $\operatorname{Cl}^0(C)$ ist das Geschlecht der Kurve $C$. Über dem Grundkörper $\mathbb{C}$ ist dies identisch mit dem topologischen Gehsclehct, also die Anzahl der Löcher die $C$ in ihrer Riemannfläche hat.
-\cite[S.78]{Cohen06} und \cite[S.149]{Hulek12}
+\begin{proof}
+  Beweis in \cite[S.100]{Cantor87} oder in Washington S.416--417
+\end{proof}
+\cite[S.300--301]{Lange05}
+Durch diesen Algorithmus ist es möglich universell die Arithmetik in $Cl(C/\mathbb{F}_q)$ durchzuführen, also unabhängig von Geschlecht und Charakter.
+\begin{example}
+  Sei $C:y^2=x^5-5x^3+4x+1$ erneut die hyperelliptische Kurve über $\mathbb{R}$. Mit den Divisoren $D_1=2(P_1)-2\infty$ und $D_2=(P_3)+(P_4)-\infty$ wie oben. Die Mumford Darstellung wurde dazu bereits berechnet $(u_1,v_1)=(x^2+4x+4,12x+25)$ und $(u_2,v_2)=(x^2-4x+3,5x-4)$. Es soll nun Cantors Algorithmus durchgeführt werden.
+  \begin{enumerate}
+    \item Es ist $d_1=\gcd(u_1,u_2)=1$, da die Polynome keine gemeinsame Nullstelle besitzen und
+          \[
+            e_1=\frac{33-8x}{225}, e_2=\frac{8x+31}{225},
+          \]
+          sodass $d_1=e_1u_1+e_2u_2$ gilt.
+    \item Nun wird $d=\gcd(d_1,v_1+v_2)=\gcd(1,17x+21)=1$ und $1=c_1d_1+c_2(v_1+v_2)$, also ist
+          \[
+            c_1=1, c_2=0
+          \]
+          Damit ist $h_1=c_1e_1=\frac{33-8x}{225}$, $h_2=c_1e_2=\frac{8x+31}{225}$ und $h_3=c_2=0$.
+          \begin{align*}
+            1 & =h_1u_1+h_2u_2+h_3(v_1+v_2)=h_1(x^2+4x+4)+h_2(x^2-4x+3)+h_3(17x+21) \\
+            1 & = (h_1+h_2)x^2+(4h_1-4h_2+17h_3)x+(4h_1+3h_2+12h_3)
+          \end{align*}
+    \item Es gilt dann für $u=\frac{u_1u_2}{d^2}={(x+2)}^2(x-1)(x-3)$ und dann für
+          \begin{align*}
+            v(x)
+             & =\frac{h_1u_1v_2+h_2u_2v_1
+                  +h_3(v_1v_2+f)}{d}\bmod u     \\
+             & =\left(
+            \frac{33-8x}{225}(x^2+4x+4)(5x-4)
+            \right.                             \\
+             & \qquad\left.
+            +\frac{8x+31}{225}(x^2-4x+3)(12x+25)
+            \right)\bmod u                      \\
+             & =\frac{
+                  56x^4+225x^3-729x^2-1124x+1797
+                }{225}\bmod u \\
+             & =\frac{
+                  225x^3-225x^2-900x+1125
+                }{225}        \\
+             & =x^3-x^2-4x+5.
+          \end{align*}
+  \end{enumerate}
+  Nun hat man die semi-reduzierte Mumford-Darstellung mit $(x^4-9x^2-4x+12,x^3-x^2-4x+5)$. Da $\deg u =4 >g=2$ muss noch der Reduktionsalgorithmus angwendet werden.
+  \begin{enumerate}
+    \item Zunächst wird
+    \begin{align*}
+            u' & =\frac{f-vh-v^2}{u}        \\
+             & =\frac{x^5-5x^3+4x+1
+                  -(x^3-x^2-4x+5)^2}
+                {x^4-9x^2-4x+12}       \\
+             & =\frac{-x^6+3x^5+7x^4-23x^3
+                  -6x^2+44x-24}
+                {x^4-9x^2-4x+12} \\
+             & =-x^2+3x-2
+          \end{align*}
+          und 
+            \begin{align*}
+  v'&=(-h-v)\bmod u'\\
+  &=(-x^3+x^2+4x-5)
+    \bmod(-x^2+3x-2)\\
+  &=-1
+  \end{align*}
+  berechnet.
+    \item Da $\deg u'=2=g$ ist, ist kein weiterer Reduktionsschritt notwendig.
+    \item Nun wird $u'$ normiert und man erhält
+    \[
+    u_r=x^2-3x+2
+    \]
+  \end{enumerate}
+  Damit hat man die reduzierte Darstellung $(x^2-3x+2, -1)$ für die Summe aus den Divisoren $D_1$ und $D_2$ berechnet.
+\end{example}
+Anders Beispiel war in~\cite[S.217]{Galbraith12}
+Danach den Fall genus 2, um genau Formeln zu erhalten \cite[S.302--304]{Lange05}
 
-
-
-
-
+\cite[S.304--305]{Cohen06},
+Nun sind die Grundlagen gegeben um die Arithmekt für hyperelliptische Kurven umzusetzen und mit der Jacobischen eine Gruppe zu konstruieren, die in der Kryptographie eingesetzt werden kann.
 
 \subsection{Der Verktorraum L(D)}
 
@@ -409,7 +685,7 @@ Dabei ist $L(D)=\{f\in K\mid \operatorname{ord}_P(f)\geq -n_P \text{ für alle }
 \end{proof}
 Sei $D\in\operatorname{Div}_C$. Dann ist
 \[
-  L(D)=\{f\in K(C)\mid \div(f)\geq -D\}
+  L(D)=\{f\in K(C)\mid \operatorname{div}(f)\geq -D\}
 \]
 und $l(D)=\dim_K(L(D))$.
 \begin{proposition}\label{prop:l(d)-endlich}
@@ -487,7 +763,11 @@ und $l(D)=\dim_K(L(D))$.
 \cite[S.66]{Cohen06}
 \cite[S.68]{Cohen06}
 \cite[S.160]{Hulek12}
-
+It is not necessary for us to prove the Riemann-Roch theorem or the Hurwitz genus
+formula. Our discussion of Cantor reduction (see Lemma 10.3.20 and Lemma 10.4.6)
+will directly prove a special case of the Riemann-Roch theorem for hyperelliptic curves,
+namely that every divisor class contains a representative corresponding to an effective
+divisor of degree at most g = d -1. Aus \cite[S.209]{Galbraith12}
 \begin{proof}
   Sei $K=k(C)$ der Funktionenkörper der Kurve $C$ über dem algebraisch abgeschlossenen Körper $k$. Sei $D$ ein Divisor, dann wird für den Beweis $s$ definert als
   \[
@@ -580,7 +860,6 @@ Wenn die Charakteristik von $K$ ungleich $2$ ist, kann man das Quadrat auf der l
   C:y^2=f(x)
 \]
 bringen, wobei $f$ normiert ist und vom Grad $2g+1$. Aus der Nichtsingularität folgt $2y=0=f'(x)$ darf kein Punkt auf der Kurve erfüllen. Da $y=0$ und damit $f(x)=0$ gilt, ist das äquivlanz zu sagen, dass kein $x$ $f(x)=0=f'(x)$ erfüllt. Also $f(x)$ darf keine mehrfachen Nullsten haben
-\subsection{Gruppenstruktur auf elliptischen Kurven}
 \cite[S.304--305]{Cohen06},
 
 
@@ -629,6 +908,43 @@ repräsentiert. Wenn $P_i$ $n_i$-mal auftaucht, dann
 \[
   \left(\frac{d}{dx}\right)^j [v(x)^2+v(x)h(x)-f(x)]_{x=x_i}=0, \quad \text{für } 0\leq j\leq n_i-1.
 \]
+\begin{example}[Cantor Komposition]
+  Zwei Divisoren addieren und das Ergebnis semi-reduzieren.
+\end{example}
+\begin{example}[Cantor Reduktion]
+  Sei $C=y^2=x^5+2x^4-8x^3+10x^2+40x+1$ eine hyperelliptische Kurve über $\mathbb{Q}$. Sei $P_1=(-4,1), P_2=(-2,5),P_3=(0,1)$ und $D=(P_1)+(P_2)+(P_3)$.
+  Das Polynom hat Grad $5$, damit gilt für das Geschlecht der Kurve $5=\deg(f)=2g+1\Longleftrightarrow g=2$.
+  Nun muss $u(x)$ die $x$-Koordinaten als Nullstellen besitzen, also
+  \[
+    u(x)=(x+4)(x+2)x=x^3+6x^2+8x.
+  \]
+  Für $v(x)$ wird ein Polynom mit $\deg v<\deg u=3$. Zusätzlich soll das Polynom noch $v(-4)=1,v(-2)=5$ und $v(0)=1$ erfllen. Sei $v(x)=ax^2+bx+c$, dann kann ein LGS aufgestellt werden, durch Lösen des LGS erhält man
+  \[
+    v(x)=-x^2-4x+1
+  \]
+  und damit ist die Mumforddarstellung von $D$
+  \[
+    [u(x),v(x)]=[x^3+6x^2+8x,-x^2-4x+1].
+  \]
+  Um $D$ nun zu reduzieren, muss $u$ nomiert werden
+  \begin{align*}
+    u'(x) & =\frac{f(x)-v(x)^2}{u(x)}=\frac{x^5+2x^4-8x^3+10x^2+40x+1-(x^4+8x^3+14x^2-8x+1)}{x^3+6x^2+8x} \\
+          & = \frac{x^5+x^4-16x^3-4x^2+48x}{x^3+6x^2+8x}                                                  \\
+          & = x^5-5x+6
+  \end{align*}
+  Nun wird $v'(x)$bestimmt.
+  \begin{align*}
+    v'(x) & \equiv -v(x)\pmod u'(x)   \\
+          & = x^2+4x-1 \pmod x^5-5x+6 \\
+          & \equiv 9x-7
+  \end{align*}
+  Damit ist die reduzierte Mumforddarstellung $[u',v']=[x^2-5x+6,9x-7]$.
+  Aus $f(x)-v(x)^2=x^5+2x^4-8x^3+10x^2+40x+1=x(x+2)(x+4)(x-2)(x-3)$ folgt, dass die zwei restlichen Schnittpunkt $P_4=(2,-11)$ und $P_5=(3,-20)$ sind. Daraus folgt dann, dass die rationale Funktion $f(x,y)=y-v(x)$ gleich $\operatorname{div}(y-v(x))=\sum_{i=1}^{5}(P_i)-f(\infty)$ gilt.
+  \textbf{Noch Zeichnung einfügen.}
+\end{example}
+Beispiel aus \cite[S.217]{Galbraith12}
+
+\textbf{Addition zweier Mumforddarstellungen}
 
 
 
@@ -640,93 +956,110 @@ Nächste Punkte
   \item Cantors Algorithmus
   \item Hyperellitpisches DL-Problem
 \end{enumerate}
-\section{First Real Chapter addressing first Research Problem}\label{sec:problem1}
-%%% ===============================================================================
 
-\emph{Purpose and scope}.
-After you stated research context (SM1), research problem (SM2), and research method (SM3) in \zcref{sec:introduction}, the remainder of your entire report addresses execution (SM4), results (SM5), and interpretation (SM6).
-You usually do this by addressing various sub-problems again through scientific arguments following the 6 steps SM1-SM6.
+\section{Hyperelliptische Kurven über endliche Körper}
 
-Have a short chapter introduction that recalls and explains the first research problem of your thesis.
-The problem has to show up in the introduction in \zcref{sec:introduction:research-question} already.
-This provides the background (SM1) for this chapter while the first research problem of the thesis becomes the research question/hypothesis (SM2) for this chapter.
+\cite[S.28-29]{Menezes96},\cite[S309-310]{Cohen06},\cite[S.230]{Galbraith12}
 
-Next, explain in the chapter intro how you solve the research problem in this chapter by breaking it down in further sub-problems.
-By this, you outline the method (SM3) through which you are going to solve the problem of this chapter.
-This is necessary to give the reader guidance of what's to come in this chapter and how it fits into the thesis as a whole.
-Explain that you will address the first sub-problem in \zcref{sec:problem1:subproblem1} and the second sub-problem in \zcref{sec:problem1:subproblem2}, etc. The sections then provide the details for execution and results.
+Sei $C$ eine hyperelliptische Kurve vom Geschlecht $g$ über dem endlichen Körper $\mathbb{F}_q$ mit $q=p^m$, wobei $p$ eine Primzahl ist. Da $\mathbb{F}_q$ endlich ist, besitzt die Kurve
+nur endlich viele $\mathbb{F}_q$-rationale Punkte. Da der Grad der Polynome aus der Menge der Mumford-Darstellungen beschränkt ist, ist auch diese Menge über $\mathbb{F}_q$ endlich. Folglich ist die Gruppe $\operatorname{Jac}_C(\mathbb{F}_q)\cong \operatorname{Pic}_C^0(\mathbb{F}_q)$ eine endliche abelsche Gruppe.
 
-% ---------------------------------------------------------------------------------
-\section{First Sub-Problem}\label{sec:problem1:subproblem1}
-% ---------------------------------------------------------------------------------
+Nach dem Struktursatz~\ref{theo:struktursatz} lässt sich diese Gruppe, analog zur Punktgruppe einer elliptische Kurve als direktes Produkt zyklsicher Gruppen darstellen
+\[
+\operatorname{Jac}_C(\mathbb F_q)
+\cong
+\mathbb Z/n_1\mathbb Z\times\cdots\times
+\mathbb Z/n_t\mathbb Z,
+\]
+mit $n_i\mid n_{i+1}$. Die Jacobische muss daher nicht selbst zyklisch sei. Für kryptographische Anwendungen wird üblicherweise eine zyklische Untergruppe von ausreichend großer Primzahlordnung
+verwendet.
 
-\emph{The first paragraph describes the first sub-problem and develops the requirements a solution has to satisfy (SM2 for this section).}
-The requirements have to be based on the knowledge and reasoning developing in the preceding chapters and sections.
-Try to use an example to illustrate the problem and the desired properties of the solution.
-Check that every term/concept you use here has already been defined already in a previous section.
-If you cannot describe your problem without defining new terms, you may have to add another section before this one that develops the terms and concepts you need to explain the problem.
+Für kryptographische Anwendungen ist es wichtig die Ordnung der Jacobischen zu kennen, diese kann mithilfe des sogennanten $L$-Polynoms der Kurve bestimmt werden. Das folgende Theorem beschreibt dessen wesntliche Eigenschaften.
 
-\emph{The second paragraph describes the method/approach how you address the problem (SM3 for this section).}
-Describe the method in a level of detail that allows another student to reproduce your steps.
-Make use of appendices % (see \zcref{sec:appendix1})
-if certain details take too much space.
+\begin{theorem}\label{theo:l-polynom}
+  Sei $C$ eine Kurve über dem Körper $\mathbb{F}_q$ mit dem Geschlecht $g$. Dann exestiert ein Polynom $L(t)\in\mathbb{Z}[t]$ mit Grad $2g$ mit den folgenden Eigenschaften.
+  \begin{enumerate}
+    \item $L(1)=|\operatorname{Pic}_C^0(\mathbb{F}_q)|$.
+    \item $L(t)=\prod_{i=1}^{2g}(1-\alpha_it)$ mit $\alpha_i\in\mathbb{C}$, sodass $\alpha_{g+i}=\overline{\alpha_i}$ und $|\alpha_i|=\sqrt{q}$ für $1\leq i \leq g$.
+    \item $L(t)=q^gt^{2g}L(1/qt)$ und damit $L(t)=\sum_{i=0}^{g}a_it^i+\sum_{i=1}^{g}q^ia_{g-i}t^{g+i}$ mit $a_0=1$
+    \item Für $n\in \mathbb{N}$ sei $L_n(t)=\prod_{i=1}^{2g}(1-\alpha_i^n t)$ und damit $|\operatorname{Pic}_C^0(\mathbb{F}_q)=L_n(1)$
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  Ein Beweis findet sich in~\cite[S.230, Theorem 10.7.1.]{Galbraith12}.
+\end{proof}
+Aus den Eigenschaften des $L$-Polynoms lässt sich unmittelbar eine Schranke für die Ordnung der Jacobischen ableiten.
+\begin{theorem}[Hasse-Weil]\label{theo:hasse-weil-jac}
+  Sei $p$ eine Primzahl mit $p^m=q$ und $g$ das Geschlecht einer Kurve $C$, dann gilt für die Jacobische $J_C(\mathbb{F}_q)$ der Kurve $C$
+  \[
+    (\sqrt{q}-1)^{2g}\leq \mid \operatorname{Jac}_C(\mathbb{F}_q) \mid \leq (\sqrt{q}+1)^{2g}.
+  \]
+\end{theorem}
 
-\emph{The third, fourth, and following paragraph provides details on applying the method or developing a new approach, i.e., execution (SM4) and may explain results (SM5)}, i.e. details on the steps needed to reproduce the results.
-
-Results (SM5) can come in many forms, e.g., conceptual diagrams, algorithms, tables, charts, a list of articles from a literature research etc. You must reference them (``\zcref{fig:my_label} shows.
-..'') and describe the results in text.
-If you use diagrams, tables, or charts, you cannot expect the reader to know what to you expect them to see in a diagram, table or chart.
-Describe to them how to read these, explain the meaning of particular elements, point out special observations.
-Describe the results, but do not interpret them.
-Make use of appendices if certain details take too much space.
-
-\begin{figure}
-  \centering
-  %%%\includegraphics{/path/to/figure.pdf}
-  \caption{A scientific figure that has to be explained in the text}
-  \label{fig:my_label}
-\end{figure}
-
-\emph{After describing the results, you may interpret them (SM6).}
-Here you can infer what a particular observation means (for you), how it can be applied, or what others can do with it.
-Do not interpret your results before you have described all of them.
-This is a common mistake done by most beginner writers.
-You want to quickly get to the point, which is the final finding or interpretation.
-But you forget that your reader does not understand yet what you are interpreting - they do not know yet what you do know.
-Interpret the results only after describing all of them.
-The interpretation must be based on the written description only.
-Then you can be sure that your readers can follow your interpretation and reach the same conclusions as you have.
-
-Ideally, your interpretation leads to the next sub-problem in \zcref{sec:problem1:subproblem2}.
-
-% ---------------------------------------------------------------------------------
-\section{Second Sub-Problem}\label{sec:problem1:subproblem2}
-% ---------------------------------------------------------------------------------
-
-You now build on the solution to the first sub-problem of \zcref{sec:problem1:subproblem1} (SM1) and recall second sub-problem (SM2, you detailed in the introduction of this chapter) and follow the same pattern as before (SM3-SM6).
-
-Note that not all sections may not include all parts SM1-SM6 in all detail.
-Some sections need not restate the background (SM1) or the research problem (SM2) if a previous section already defined them.
-Sometimes, a section is only dedicated to describing the method (SM3) and execution (SM4) and does not contain any results or interpretations.
-Sometimes results (SM5) and interpretations (SM6) only come in the evaluation chapter.
-
-What is important for you when you are writing a scientific argument is not to slavishly have SM1-SM6 in each section explicitly, but that you are always fully aware of the following:
-%
-\begin{itemize}
-  \item Which step of a scientific argument am I currently writing (SM1, SM2, ..., SM6)?
-  \item Does the step that I am writing come in the right order, i.e., if you are writing about execution (SM4, e.g., details of building a model), is there a preceding paragraph or section that describes the method (SM3) and is that one preceded by a clear statement of the (sub-)problem addressed (SM2)?
-  \item Are you really \emph{not} writing interpretation SM6 before SM5, SM4, or SM3?
-  \item Is it clear to the reader which part of the scientific argument you are currently making?
-\end{itemize}
-
-
+\begin{proof}
+  Anderen Beweis noch finden oder selber Beweisen.
+  Beweis findet sich in "https://terrytao.wordpress.com/tag/hasse-weil-bound/"
+\end{proof}
+Es lässt sich dann daraus schließen, dass $\mid \operatorname{Pic}_C^0(\mathbb{F}_q)\mid \approx q^{g}$.
+\cite[S.]{Jacobson04}
+Die Gruppenordnung liegt somit asymptotisch in der Größenordnung $q^g$. Für eine hyperelliptische Kurve vom Geschlecht $g=2$ besitzt die Jacobische demnach ungefähr $q^2$ Elemente. Im Vergleich dazu besitzt die Punktgruppe einer elliptischen Kurve über $\mathbb{F}_q$ ungefähr $q$ Elemente. Daher kann bei vergleichbarer Gruppenordnung für eine Jacobische vom Geschlecht zwei ein kleinerer Grundkörper verwendet werden.
 
 
 \section{Kryptographie auf Hyperelliptischen Kurven}
+\cite[S.420--421]{Washington08}
+Es wurde in diesem Kapitel gezeigt wie mit auf einer hyperelliptischen Kurve $C$ mithilfe von Divisoren die Jacobische, die eine endliche abelsche Gruppe ist, gebildet werden konnte. Daher ist es möglich auf der Jacobischen analog zu elliptischen Kurvenkryptographie Verfahren zu konstruieren, welche auf dem diskreten Logarithmusproblem basieren.
+
+
+Sei $C$ eine hyperelliptische Kurven vom Geschlecht $g$ über dem Körper $\mathbb{F}_q$. Die Gruppenoperationen werden wie bereits beschrieben durch mit den Divisorklassen vom Grad null durchgeführt. Es kann nun genauso wie auf elliptischen Kurven ein diskretes Logarithmus Problem konstruiert werden.
+\begin{definition}[DL-Problem auf hyperelliptischen Kurven]\label{def:hecdlp}
+ Seien $D_1,D_2\operatorname{Jac}_C$ Divisoren, es soll nun $k\in\mathbb{Z}$ bestimmt werden, sodass
+\[
+  D_2\equiv kD_1
+\]
+gilt. Das diskrete Logarithmus Problem ist $k$ zu finden.
+\end{definition}
+\cite[S.147]{Koblitz89}
+Die Berechnung von $D_2=kD_1$ kann als wird als Skalarmultiplikation bezeichnet. Diese kann durch das Double-and-Add Verfahren genauso wie bei der Punktgruppe über elliptischen Kurven mit $O(\log k)$ Gruppenoperationen berechnet werden oder genauer gesagt in laut Kobiltz in $\mathrm{O}(\log^r(|G|))$ Bit Operationen \cite[S.148]{Koblitz89}. Die dazu erforderlichen Gruppenoperationen können mithilfe der zuvor eingeführten Mumford-Darstellung und des Cantor-Algorithmus durchgeführt werden. Es bestehen darüber hinaus noch zusätzliche Verfahren, die die Arithmetik weiter beschleunigen wie ein spezielles Verfahren von Lange\cite{Lange05}, das die Gruppenoperationen bei einer Kurve vom Geschlecht 2 effizienter umsetzt.
+\begin{example}
+  Sei $C:y^2=x^5-1$ eine hyperelliptische Kurve über $\mathbb{F}_7$
+\end{example}
+\cite[S.425-426]{Washington08}
+
+Diffie-Hellman $\mathbb{F}_q$ ud $C$ sind bekannt und ein fixxes Element $D_0\in\operatorname{Jac}_C(\mathbb{F}_q)$
+\cite[S.147]{Koblitz89}
+
+\begin{definition}[ElGamal Verschlüsslung]
+  Sei $C$ eine hyperelliptische Kurven über dem Körper $\mathbb{F}_q$. Die Jacobische auf $\mathbb{F}_{p^n}$ wohldefiniert und $D_1$ ist ein reduzierter Divisor der Ordnung $r$. Die öffentlichen Parameter sind dann die Primzahl $p$, die Körperweiterung $n$, die Gleichung der hyperelliptischen Kurve und der reduzierte Divisor $D_1$. Der private Schlüssel ist $k\in[1,r-1]$ und der öffentliche Schlüssel ist $D_2=kD_1$. Es wird nun eine Möglichkeit der Verschlüsslung und Entschlüssliung vorgestellt. Es wird eine Nachricht $M$ gewählt und die öffentlichen Parameter gewählt. Die Verschlüsslung bei HECC läuft dann wie folgt ab.
+\begin{enumerate}
+  \item Die Nachricht $m$ wird als ein reduzierter Divisor der Jacobischen einer hyperellitpischen Kurve dargestellt.
+  \item Es wird eine zufällige Ganzzahl $a\in[1,r]$ gwählt.
+  \item Berechne $C_1=aD_1$ und $C_2=M+aD_2$.
+  \item Man erhält den verschlüsselten Text $(C_1,C_2)$
+\end{enumerate}
+Zur Entschlüsslung nutz der Empfänger seinen privaten Schlüssel $k$ und geht wir folgt vor
+\begin{enumerate}
+  \item Mit seinem privaten Schlüssel berechnet er $C_2-kC_1=(M+aD_2)-k(aD_1)=M+aD_2+aD_2=M$
+  \item Es wird $M$ mit der selben Funktion wieder in eine Nachricht $m$ umgewandelt.
+\end{enumerate}
+\end{definition}
+\begin{example}
+  Sei $C:y^2=x^5+x+1$ eine hyperelliptische Kurve vom Geschlecht $g=2$ über $\mathbb{F}_{11}$. Es exestiern die zwei Divisoren $D=(1,5)+(3,4)-2(\infty)$, dann ist seine Mumford-Darstellung $G=[D]=(x^2-4x+3,5x)$ mit Ordnung $22$. Dann ist
+\end{example}
+
+
+
+\cite[S.71--72]{Salam21}
+Elgamal Singatur Method
+
+\begin{example}
+  Noch ein Beispiel schreiben.
+\end{example}
+
 
 RSA lange Schlüssellange und aufwendige Berechnungen, daher ungeeignet für kleine Geräte, HCC liefert eine leichtgewichtigerte Variante. HCC behebt Passwörter, Integerfaktorisierung und die Verschlüsselung des öffentlichen Schlüssels (soll mehr Sicherheit liefern als ECC).
 
 \cite[59--60]{Salam21}
+
 
 
 \textbf{Nur Kurzzusammenfassung}
@@ -735,7 +1068,50 @@ Kurve vom Geschlecht $g=2$. Gruppe ist $J_C(\mathbb{F}_q)$. Gruppenelement ist D
 
 Ein Element im Jacobischen kann bei Geschlecht zwei durch reduzierten Divisor dargestellt werden $D=P+Q-2\infty$. Die Mumford-Darstellung speichert den Divisor mit zwei Polynomen $(u(c),v(x))$.
 
-Beispiel: $C:y^2=x^5+x+1$ über $\mathbb{F}_{11}$ und $g=2$. $P=(0,1)$ und $Q=(1,5)$ dann ergibt sich $u(x)=x(x-1)=x^2-x$ und $v(x)=4x+1$. Damit repräsentiert $(x^2-x,4x+1)$ die Divisorklasse $[P+Q-2\infty]$.
+
 
 Addition: \([D_1]+[D_2]=[D_1+D_2]\). Neuer Divisor kann mehr als $g$ Punkte im positiven endlichen Anteil enthalten. Mit Canotr-Algorithmus reduziert, dadurch enthält man wieder einen eindeutig bestimmten reduzierten Divisor durch ein Mumford-Paar mit $\deg u\leq g$ dargestellt.
 
+
+\cite[S. 72]{Singh21}
+\section{Sicherheit von HECC}
+
+Problem es gibt für die Jacobische von hyperelliptischen Kurven einen index calculus attack der schneller ist als die squarte root algorithmis when $g\geq 3$. Für $g=2$ ist es aber möglich, dass die Kryptosystem sicherer sind als für elliptische Kurven. \cite[S.423]{Washington08}
+Braucht ein kleineren endlichen Körper für die gleiche Sicherheit wie ECC \cite[S.77]{Singh21}
+
+On the other hand for elliptic curves no subexponential
+algorithm is known for the DLP, and this is also the case for Jacobians of curves of small genus.
+In other words the only attacks known for the DLP working on all elliptic curves are generic (see
+Chapter 19). This is bad from an algorithmic point of view, but is of course very good news for
+the cryptographer, since it means that she can use much smaller keys than in cryptosystems such as
+RSA for which there exist subexponential attacks. Typically, to have the same security as 2048-bit
+RSA one estimates that an elliptic curve (or the Jacobian of a curve of small genus) over a finite
+field should have a number of points equal to a small multiple of a prime of 224 or perhaps 256 bits.
+Even though the basic operations on elliptic curves and on Jacobians are more complicated than in
+$(Z/nZ)^*$, the small key size largely compensatesfor this, especially in restricted environmentssuch
+as smart cards (cf. Chapter 27) where silicon space is small.
+
+\cite[S. XXX]{Cohen06}
+
+Ist im Zusammenhang mit supersingulären hyperelliptischen Kurven.
+In Kryptosystem die auf abelischen Varietäten $A/\mathbb{F}_q$ die Sicherheit basiert dann auf der Untergruppe von $A(\mathbb{F}_q)$ von Primordnung.
+\cite[S.586]{Cohen06}
+
+
+Möglichkeit von Index Calculus attacks \cite[S.511]{Cohen06}
+
+
+ Eine Divisorklasse $\operatorname{Div}_C$ ist in $\mathbb{F}_q$ definiert, wenn $\phi(D)-D$ ein Hauptdivisor ist für ein $D\in\operatorname{Div}_C$. Die Punkte entsprechen, dann der Jacobischen über $\mathbb{F_q}$, als der Menge $\operatorname{Jac}_C(\mathbb{F}_q)$.
+\cite[S.420--421]{Washington08}
+
+Warum ist HECC kein Standard?
+Der große Vorteil hyperelliptischer Kurven besteht darin, dass man mit kleineren endlichen Körpern große kryptographische Gruppen erzeugen kann. ECC (g=1): 256 Bit, HECC (g=2): 128 Bit, HECC(g=3):85.3 Bit, HECC(g=4): 64 Bit, HECC(g=8): 32 Bit
+-> Die ursprüngliche Idee war daher, durch kleinere Körper die arithmetischen Operationen effizienter durchzuführen.
+\begin{itemize}
+  \item Index-Calculus Angriffe mit wachsemdem Geschlecht effektiver
+  \item Komplexere Arithmetik
+  \item Geringere Verbreitung
+  \item Fehlende Standards
+\end{itemize}
+Kurven vom Geschlecht 2 sind grundsätzlich möglich und auch sicher, aber mehr Implementierungsaufwand, weniger Standards und generelle Verbreitung. HECC ist auch nicht quantensicher.
+Was passiert bei höherem Geschlecht?
