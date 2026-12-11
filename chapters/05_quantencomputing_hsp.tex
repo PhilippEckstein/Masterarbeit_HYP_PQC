@@ -1,0 +1,770 @@
+\chapter{Das Hidden Subgroup Problem}
+\section{Grundlagen des Quantencomputings}
+Zu Beginn werden die Grundlagen des Quantencomputings eingeführt. Hierbei wird auf die physikalischen Grundlagen, praktische Umsetzung und Details zu Schaltungen verzichtet. Der Fokus soll auf die theoretischen Grundlagen für Shors Algorithmus gelegt werden.
+
+\subsection{Qubits und Quantenzustände}
+Dieser Abschnitt basiert auf Lomont~\cite[S.3--4]{Lomont04},Bewersdorff~\cite[S.107--111]{Bewersdorff26} und Chuang und Nielsen~\cite[S.65--66]{Nielsen10}, \cite[S.12--13]{Scherer19}
+(vgl.~\cite[S.~62--66,80]{Nielsen10}).
+
+In klassischem Computern basiert die Informationsverarbeitung auf dem Binärsystem. Dabei ist die kleinste Informationseinheit das Bit, welches entweder den Wert $0$ oder $1$ annehmen kann. Durch die Kombination von $n$ Bits entsteht ein Register mit $2^n$ möglichen Konfigurationen, von denen zu jedem Zeitpunkt genau eine vorliegt. Eine klassische Berechnung erfolgt durch die sukzessive Transformation eines Anfangszustandes in einen Endzustand. Dabei werden die benötigten logischen Operationen durch Gatter realisiert. Ein Algorithmus in einem klassischen Computer ist ein deterministischer Prozess.
+
+Im Gegensatz zu einem klassischen Bit ist der Zustand eines Qubits nicht auf einen seiner beiden Basiszustände beschränkt, sondern kann sich auch in einer Überlagerung dieser Basiszustände befinden.
+\begin{definition}[Qubit]
+    Ein Qubit ist ein zweidimensionales Quantensystem in $\mathbb{C}^2$. Sein Zustand kann durch die Einheitsvektoren in diesem Raum beschrieben werden und daher ist seine Basis gegeben durch
+    \[
+        \lvert 0\rangle = \begin{pmatrix}1\\0\end{pmatrix}
+        \quad\text{und}\quad
+        \lvert 1\rangle = \begin{pmatrix}0\\1\end{pmatrix}.
+    \]
+\end{definition}
+Ein reiner Zustand eines Qubits lässt sich als Linearkombination der beiden Basiszustände darstellen \(\lvert\psi\rangle=a_0\lvert 0\rangle+a_1\lvert 1\rangle\) mit \(a_0,a_1\in\mathbb{C}\). Die Koeffizienten $a_0$ und $a_1$ werden als Wahrscheinlichkeitsamplituden bezeichnet und erfüllen die Normierungsbedingung
+\[
+    |a_0|^2+|a_1|^2=1.
+\]
+Eine solche Überlagerung von Basiszuständen wird als Superposition bezeichnet.
+
+Die mathematische Beschreibung der Zustände von Quantensystem erfolgt mithilfe komplexer Hilberträume.
+
+\begin{definition}[Hilbertraum]
+    Ein komplexer Hilbertraum $\mathcal{H}$ ist ein komplexer Vektorraum mit einem Skalarprodukt
+    \[
+        \langle\cdot\mid\cdot\rangle:
+        \mathcal{H}\times\mathcal{H}\longrightarrow\mathbb{C},
+    \]
+    der bezüglich der durch das Skalarprodukt induzierten Norm
+    \[
+        \lVert\psi\rVert
+        :=\sqrt{\langle\psi\mid\psi\rangle}
+    \]
+    vollständig ist.
+\end{definition}
+Nach dem ersten Postulat der Quantenmechanik kann somit jedes isolierte System mit einem komplexen Hilbertraum, der auch Zustandsraum genannt wird beschrieben werden. Das System kann dann vollständig durch seinen Zustandsvektor beschrieben werden. Für ein System mit einer orthonormalen Basis $\lvert 0\rangle$ und $\lvert 1\rangle$ ist der Zustandsraum durch
+\[
+    \lvert \psi\rangle=a_1\lvert 0\rangle+a_2\lvert 1\rangle,\quad a_1,a_2\in\mathbb{C}
+\]
+gegeben. Mit dem vierten Postulat der Quantenmechanik ergibt sich, dass der Zustandsraum eines zusammengesetzten Quantensystems durch das Tensorprodukt der Zustandsräume seiner einzelnen Teilsysteme gegeben ist. Für $n$ Quantensysteme mit den Zuständen $\lvert\psi_j\rangle$ mit $j\in{1,\dots,j}$ ergibt sich das gemeinsame System \(\lvert \psi_1\rangle\otimes \lvert\psi_2\rangle\otimes\dots\otimes\lvert \psi_n\rangle\).
+
+\begin{example}
+    Ein Quantensystem aus zwei Qubits besitzt den vierdimensionalen Hilbertraum $\mathbb{C}^2\otimes\mathbb{C}^2$ mit der Orthonormalbasis
+    \[
+        \mathcal{B}
+        =\{
+        \lvert 00\rangle,
+        \lvert 01\rangle,
+        \lvert 10\rangle,
+        \lvert 11\rangle
+        \},
+    \]
+    wobei beispielsweise
+    $\lvert 01\rangle
+        =\lvert 0\rangle\otimes\lvert 1\rangle$
+    gilt.
+\end{example}
+
+Der Zustand eines Quantensystems lässt sich auf beliebig viele endliche Dimensionen verallgemeiner. Dadurch erhält man genauso wie bei klassischen Computer ein Register.
+
+\begin{definition}
+    Ein Quantenregister besteht aus $n$ miteinander verschränkten Qubits. Der Zustand des Registers kann als Kombination der $2^n$ Basiszustände geschrieben werden.
+    \[
+        \lvert \psi \rangle =a_0+\lvert 0\rangle+\dots +a_{2^n-1}\lvert 2^n-1\rangle.
+    \]
+    Die komplexen Koeffizienten müssen wieder die Normierungsbedingung $\sum_{j=0}|a_j|^2=1$ erfüllen. Bei einer Messung wird der Wert $j$ mit der Wahrscheinlichkeit $|a_j|^2$ auftretten.
+\end{definition}
+
+Ein Quantencomputer kann mehrere Register besitzen. Der gemeinsame Basiszustand zweier Register wird verkürzt durch \(\lvert a\rangle\otimes\lvert b\rangle=\lvert a,b\rangle\).
+
+Zur Darstellung von Quantenzuständen wird die Dirac-Notation, auch Bra-Ket-Notation genannt, verwendet. Dabei bezeichnet $\lvert\psi\rangle$ den Ket-Vektor und
+\[
+    \langle\psi\rvert
+    =\lvert\psi\rangle^\dagger
+    =\overline{\lvert\psi\rangle}^{\,T}
+\]
+den zugehörigen Bra-Vektor. Das Skalarprodukt zweier Vektoren $\lvert\phi\rangle$ und $\lvert\psi\rangle$ wird durch
+$\langle\phi\mid\psi\rangle$ dargestellt. Zwei Vektoren sind orthogonal, wenn ihr Skalarprodukt verschwindet.
+
+
+\subsection{Messung von Quantenzuständen}
+\cite[S.~5--8]{Lomont04},\cite[S.~70--71,81]{Nielsen10} Die Kombination mehrere Wellenfunktion wird in der Quantenmechanik auch Superposition gennant. Wer eine genaue Kontrolle erhalten will muss sich bei dem Positive Operator-Valued Measure (POVM) (\textbf{Quelle noch einfügen, z.B. Nielsen and CHuang S.29})
+
+Um klassische Informationen aus einem Quantensystem zu erhalten, muss eine Messung durchgeführt werden. Sei ein Quantenregister aus $n$ Qubits im Zustand \(\lvert\psi\rangle=\sum_{j=0}^{2^n-1}a_j\lvert j\rangle\) gegeben. Dann erhält man bei einer Messung den klassischen Wert $j$ mit der Wahrscheinlichkeit \(p_j=|a_j|^2\). Nach der Messung befindet sich das Register dann im Basiszustand $\lvert j\rangle$.
+Dabei kollabiert das System und man kann anschließend keine Messungen mehr durchführen. Die Messung liefert also lediglich ein klassisches Messergebnis, alle anderen Informationen gehen nach der Messung verloren. Daher müssen Quantenalgorithmen so konstruiert sein, dass das gewünschte Ergebnis mit hinreichend hoher Wahrscheinlichkeit auftritt.
+\begin{example}
+    Sei ein Qubit im Zustand
+    \[
+        \lvert\psi\rangle
+        =\frac{1}{\sqrt{2}}\lvert 0\rangle
+        +\frac{1}{\sqrt{2}}\lvert 1\rangle
+    \]
+    gegeben. Bei einer Messung erhält man die
+    Werte $0$ und $1$ jeweils mit der
+    Wahrscheinlichkeit
+    \[
+        p_0=p_1=\frac{1}{2}.
+    \]
+\end{example}
+
+\subsection{Transformation von Quantenzuständen}
+Nachdem nun die Darstellung und Messung betrachtet wurde, soll nun die Transformation untersucht werden. Die Transformation von Quantensystemen wird dabei durch unitäre Operationen beschrieben.
+\cite[S.18--19,23-24]{Nielsen10},\cite[S.3--4]{Lomont04},\cite[S.116--120]{Bewersdorff26},\cite[S.110-111, 114,117,119-120]{LaPierre26}, \cite[S. 23-24]{Nielsen10}, \cite[S.78]{LaPierre26}, \cite[S.7]{Shor97}, \cite[S.150--152]{LaPierre26}
+
+Sei $\mathcal{H}$ erneut ein endlichdimensionaler Hilbertraum mit der Orthonormalbasis $\mathcal{B}=\{\lvert 0\rangle,\dots,\lvert N-1\rangle\}$. Ein linearer Operator $A:\mathcal{H}\longrightarrow \mathcal{H}$ lässt sich bezüglich dieser Basis durch
+\[
+    A=\sum_{i,j=0}^{N-1}
+    a_{ij}\lvert i\rangle\langle j\rvert
+\]
+darstellen, wobei $ a_{ij}=\langle i\rvert A\lvert j\rangle$ die Einträge der zugehörigen Matrix bezeichnen.
+\begin{definition}[Unitärer Operator]
+    Eine lineare Operation $U:\mathcal{H}\longrightarrow\mathcal{H}$ heißt unitär, wenn
+    \[
+        U^\dagger=U=UU^\dagger=I
+    \]
+    gilt. Dabei beschreibt $U^\dagger=\overline{U}^T$ den adjungierten Operator. Es müssen dabei die Spaltenvektoren die Länge 1 besitzen und orthogonal aufeinander stehen.
+\end{definition}
+
+Nach dem zweiten Postulat der Quantenmechanik wird jedes geschlossene Quantensysstem durch eine unitäre Transformation beschrieben. Der Zustand $\lvert\psi'\rangle$ zu einem Zeitpunkt kann dann aus dem Zustand $\lvert \psi\rangle$ mit der unitären Operation $U$ erhalten werden damit ergibt sich \(\lvert\psi'\rangle = U\lvert\psi\rangle\). Damit sind quanten Transformation auch reversibel.
+
+Analog zu den logischen Gattern eines klassischen Computers werden unitäre Transformationen auf einem Quantencomputer durch Quantengatter realisiert. Dabei operieren die elementaren Gatter auf einer verschiedenen Anzahl von Qubits. Da der Hilbertraum eines Systems aus $n$ Qubits die Dimension $2^n$ besitzt, lässt sich ein Quantengatter, das auf $n$ Qubits agiert durch eine unitäre Matrix $U\in\mathbb{C}^{2^n\times 2^n}$ darstellen.
+
+\begin{definition}[Hadamard-Gatter]
+    Das Hadamard-Gatter $H$ wirkt auf ein Qubit mit der Transformation
+    \[
+        H:
+        a_0\lvert 0\rangle+a_1\lvert 1\rangle
+        \mapsto
+        \frac{1}{\sqrt{2}}
+        \left(
+        (a_0+a_1)\lvert 0\rangle
+        +(a_0-a_1)\lvert 1\rangle
+        \right).
+    \]
+    Als Matrix kann diese Transformation als
+    \[
+        H=\frac{1}{\sqrt{2}}
+        \begin{pmatrix}
+            1 & 1  \\
+            1 & -1
+        \end{pmatrix}
+    \]
+    geschrieben werden. Das Gatter bringt die beiden Basiszustände in eine gleichmäßige Superposition
+\end{definition}
+
+\begin{example}
+    Die beiden Basisqubits $\lvert 0\rangle$ und $\lvert 1\rangle$ werden durch Anwendung des Hadamard-Gatters zu
+    \[
+        H\lvert 0\rangle=\frac{1}{\sqrt{2}}
+        \begin{pmatrix}
+            1 & 1  \\
+            1 & -1
+        \end{pmatrix}
+        \begin{pmatrix}
+            1 \\
+            0
+        \end{pmatrix}=\frac{1}{\sqrt{2}}
+        \begin{pmatrix}
+            1 \\
+            1
+        \end{pmatrix}=\frac{1}{\sqrt{2}}
+        \left(\lvert 0\rangle+\lvert 1\rangle\right).
+    \]
+    und
+    \[
+        H\lvert 1\rangle=\frac{1}{\sqrt{2}}
+        \begin{pmatrix}
+            1 & 1  \\
+            1 & -1
+        \end{pmatrix}
+        \begin{pmatrix}
+            0 \\
+            1
+        \end{pmatrix}=\frac{1}{\sqrt{2}}
+        \begin{pmatrix}
+            1 \\
+            -1
+        \end{pmatrix}=\frac{1}{\sqrt{2}}
+        \left(\lvert 0\rangle-\lvert 1\rangle\right)
+    \]
+    transformiert. Der resultierende Zustand befindet sich somit
+    in einer Superposition der beiden Basiszustände.
+\end{example}
+Bei der Transformation von Quantenzuständen können sich die Wahrscheinlichkeitsamplituden verschiedener Zustände gegenseitig verstärken oder abschwächen. Dieses Phänomen wird als Quanteninterferenz bezeichnet.
+\begin{example}
+    Betrachtet wird ein Quantensystem aus zwei Qubits im Anfangszustand \(\lvert\psi\rangle=\frac{1}{\sqrt{2}}(\lvert 01\rangle+\lvert 11\rangle)\). Durch Anwendung des Hadamrd-Gatters auf beide Qubits erhält man für die einzelnen Basiszustände
+    \[
+        (H\otimes H)\lvert 01\rangle=H\lvert 0\rangle\otimes H\lvert 1\rangle=\frac{1}{2}
+        (\lvert 0\rangle+\lvert 1\rangle)
+        \otimes
+        (\lvert 0\rangle-\lvert 1\rangle)=\frac{1}{2}
+        (\lvert 00\rangle-\lvert 01\rangle
+        +\lvert 10\rangle-\lvert 11\rangle)
+    \]
+    und analog
+    \[
+        (H\otimes H)\lvert 11\rangle =\frac{1}{2}
+        (\lvert 00\rangle-\lvert 01\rangle
+        -\lvert 10\rangle+\lvert 11\rangle).
+    \]
+    Aufgrund der Linearität der Transformation ergibt sich für den gesamten Quantenzustand
+    \begin{align*}
+        (H\otimes H)\lvert\psi\rangle
+         & =\frac{1}{\sqrt{2}}
+        \bigl(
+        (H\otimes H)\lvert 01\rangle
+        +(H\otimes H)\lvert 11\rangle
+        \bigr)                  \\
+         & =\frac{1}{2\sqrt{2}}
+        \bigl(
+        2\lvert 00\rangle-2\lvert 01\rangle
+        +0\lvert 10\rangle+0\lvert 11\rangle
+        \bigr)                  \\
+         & =\frac{1}{\sqrt{2}}
+        (\lvert 00\rangle-\lvert 01\rangle).
+    \end{align*}
+    Damit verstärken sich die Wahrscheinlichkeitsamplituden der Basiszustände $\lvert 00\rangle$ und $\lvert 01\rangle$, wohingegen die Basiszustände $\lvert 10\rangle$ und $\lvert 11\rangle$ sich gegenseitig aufheben. Bei der anschließenden Messung können ausschließlich die Basiszustände $\lvert 00\rangle$ und $\lvert 01\rangle$ mit einer Wahrscheinlichkeit von jeweils $\frac{1}{2}$ gemessen werden.
+\end{example}
+Es ist also möglich auch die Hadamard-Transformation auf $n$ Qubits anzuwenden und durch geeignete unitäre Transformationen können die Wahrscheinlichkeiten so beeinflusst werden, dass man bestimmte Messergebnisse erhält.
+
+Das Controlled-NOT-Gatter (CNOT) operiert auf zwei Qubits. Hierbei ist eines ein Kontrollqubit und eines ein Zielqubit. Wenn das Kontrollqubit den Wert $1$ besitzt wird das Zielquibit invertiert.
+\begin{definition}
+    Ein CNOT-Gatter agiert auf zwei Qubits und ist daher gegeben durch
+    \[
+        \operatorname{CNOT}\lvert a,b\rangle
+        =\lvert a,b\oplus a\rangle, \quad a,b\in\{0,1\}.
+    \]
+    Es kann auch als eine $4\times 4$ Matrix dargestellt werden
+    \[
+        \operatorname{CNOT}=
+        \begin{pmatrix}
+            1 & 0 & 0 & 0 \\
+            0 & 1 & 0 & 0 \\
+            0 & 0 & 0 & 1 \\
+            0 & 0 & 1 & 0
+        \end{pmatrix}.
+    \]
+\end{definition}
+\begin{example}
+    Sei ein Startzustand $\lvert 00\rangle$ gegeben, wendet man nun erst das Hadamard-Gatter und dann das CNOT-Gatter an dann erhält man
+    \[
+        \operatorname{CNOT}(H\lvert 00\rangle)=\operatorname{CNOT}
+        \frac{\lvert 00\rangle+\lvert 10\rangle}
+        {\sqrt{2}} = \frac{\lvert 00\rangle+\lvert 11\rangle}
+        {\sqrt{2}}.
+    \]
+    Die einzelnen Zustände lassen sich nun nicht mehr getrennt als Tensorprodukt darstellen, der resultierende Zustand wird verschränkt gennant.
+\end{example}
+
+Ein weiteres wichtiges Gatter ist das Toffoli-Gatter, auch als Controlled-Controlled-NOT-Gatter (CCNOT) bezeichnet. Es operiert auf drei Qubits.
+\begin{definition}
+    Das Toffoli-Gatter besitzt drei Qubits und seine Wirkung ist gegeben durch
+    \[
+        \operatorname{CCNOT}\lvert a,b,c\rangle
+        =\lvert a,b,c\oplus(a\cdot b)\rangle,\quad a,b,c\in\{0,1\}.
+    \]
+    Da das Toffoli-Gatter auf drei Qubits operiert, wird es durch eine unitäre $8\times 8$-Matrix
+    dargestellt
+    \[
+        \operatorname{CCNOT}=
+        \begin{pmatrix}
+            1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+            0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+            0 & 0 & 1 & 0 & 0 & 0 & 0 & 0 \\
+            0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+            0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\
+            0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\
+            0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 \\
+            0 & 0 & 0 & 0 & 0 & 0 & 1 & 0
+        \end{pmatrix}.
+    \]
+    Das Gatter ermöglicht die Umsetzung beliebiger klassischer Logikgatter und spielt daher insbesondere bei der Implementierung arithmetischer Operationen auf Quantencomputern eine wichtige Rolle. Außerdem wird werden Toffoli-Gatter genutzt um eine Abschätzung der Ressourcen für einen Algorithmus anzugeben.
+\end{definition}
+
+Das letzte wichtige Gatter ist das Phasengatter.
+\begin{definition}
+    Das Phasengatter agiert auf einem Qubit und seine Wirkung ist gegeben durch
+    \[
+    P(\theta)\lvert \psi\rangle=a_0\lvert 0\rangle+e^{i\theta}a_1\lvert 1\rangle.
+    \] 
+    und ist durch die Matrix 
+    \[
+    P=\begin{pmatrix}
+        1 & 0
+        0             & e^{i\theta/2}
+    \end{pmatrix} \text{Phasenmatrix},\quad \theta\in\mathbb{R}.
+    \]
+\end{definition}
+Das Phasengatter verändert die relative Phase der Wahrscheinlichkeitamplituden ohne deren Beträge zu verändern. Insbesondere werden Phasengatter zur Implementierung der Quanten-Fouriertransformation benötigt.
+
+Ein weiteres wichtiges Konzept bei der Beschreibung von Quantenalgorithmen ist das Quantenorakel. Dieses ermöglicht die Abstraktion einer Funktion $f$, sodass deren konkrete Implementierung zunächst nicht betrachtet werden muss. Die Funktion wird somit als Black-Box aufgefasst. Da unitäre Transformationen invertierbar sind, muss die Auswertung einer klassichen Funktion auf einem Quantencomputer reversibel erfolgen. Hierzu wird neben dem Eingaberegister auch ein zusätzliches Ausgaberegister verwendet.
+\begin{definition}[Funktionenorakel]
+    Sei $f$ eine klassiche Funktion, dann ist das zugehörige Quantenorakel durch die unitäre Transformation
+    \[
+        U_f\lvert x\rangle\lvert y\rangle
+        =\lvert x\rangle\lvert y\oplus f(x)\rangle
+    \]
+    gegeben, wobei $\oplus$ die bitweise Addition modulo $2$ bezeichnet.
+\end{definition}
+Wir nun das zweite Register im Nullzustand initalisert so ergibt sich \( U_f\lvert x\rangle\lvert 0\rangle=\lvert x\rangle\lvert f(x)\rangle\). Die konkrete schaltungstechnische Implementierung
+des Quantenorakels wird im Rahmen dieser Arbeit nicht betrachtet.
+
+Mithilfe der bereits betrachteten Superposition und Linearität von unitären Transformationen lassen sich klassische Funktion auf verschiedenen Eingabewerten gleichzeitig auswerten. Hierzu wird ein Quantenregister aus $n$ Qubits mit dem Zustand $\lvert 0\rangle^{\otimes n}$ initalisiert. Durch Anwendung des Hadamard-Gatters auf allen $n$ Qubits erhält man eine gleichmäßige Superposition
+\[
+    H^{\otimes n}\lvert 0\rangle^{\otimes n}
+    =\frac{1}{\sqrt{2^n}}
+    \sum_{x=0}^{2^n-1}\lvert x\rangle.
+\]
+Wenn man nun ein zweites Register mit dem Quantenorakel initalisert, erhält man
+\begin{align*}
+    U_f\left(
+        \frac{1}{\sqrt{2^n}}
+        \sum_{x=0}^{2^n-1}
+        \lvert x\rangle\lvert 0\rangle
+    \right)
+    &=
+    \frac{1}{\sqrt{2^n}}
+    \sum_{x=0}^{2^n-1}
+    U_f\lvert x\rangle\lvert 0\rangle\\
+    &=
+    \frac{1}{\sqrt{2^n}}
+    \sum_{x=0}^{2^n-1}
+    \lvert x\rangle\lvert f(x)\rangle.
+\end{align*}
+Somit wird die Funktion $f$ durch einen einzigen Aufruf des Orakels auf einer Superposition aller $2^n$ Eingabewerte berechnet. Dieses Prinzip wird als Quantenparallelismus bezeichnet und damit wächst die Anzahl an möglichen Berechnungen exponentiell. Ein Quantencomputer mit beispielsweise $200$ Qubits entspricht einem klassischen Computer mit $2^{300}$ Zuständen.
+
+Die Anzahl der Basiszustände und damit die Dimension des Hilbertraums wächst exponentiell ($2^n$) mit der Anzahl der Qubits. Allerdings können wie bereits eingeführt bei einer Messung nicht alle Funktionswerte ausgelesen werden, sondern man erhält für einen Wert $x$ den Wert der Funktion $f(x)$ mit der Wahrscheinlichkeit $\frac{1}{2^n}$. Wenn man nun sämtliche Funktionswerte erhalten möchte, dann muss man für $n$ Qubits $2^n$ Berechnungen durchführen und somit auch eine exponentielle Anzahl an Berechnung durchführen weshalb man keinen Vorteil im Vergleich zu einem klassischen Computer hätte. Ein Vorteil ergibt sich also nur dann, wenn Informationen über die Struktur einer FUnktion bestimmt werden sollen, wie beispielsweise die Periodizität. Um solche Informationen zu gewinnen müssen durch geschicktes verwenden der Interferenz nur einige Berechnungen durchgeführt werden.
+
+Wichtig ist noch anzumerken, dass nach der abschließenden Messung noch mit klassischer NAchverarbeitung die gesuchte Lösung bestimmt werden muss. Daher werden auch mehrere Berechnungen benötigt, um somit mit höher Wahrscheinlichkeit ein Ergebniss als korrekt zu markieren.
+
+\section{Das Hidden Subgroup Problem}
+Das Hidden Subgroup Problem (HSP) ist eine Gruppe von solches Problem, welches durch Quantencomputer deutlich schneller gelöst werden kann, dar. Eine zentrale Rolle spielt hierbei die
+Quanten-Fouriertransformation, mithilfe derer Informationen über die durch eine Funktion versteckte Untergruppe gewonnen werden können. Zunächst werden die mathematischen Grundlagen für das HSP gelegt. Anschließend wird die Quanten-Fouriertransformation (QFT) eingeführt und mit dieser ein Algorithmus zur Lösung des Abelschen Hidden Subgroup Problem (AHSP) entwickelt.
+
+\cite[S.240]{Nielsen10} Karpf für algebraische Grundlagen \cite[S.40]{Karpf24}, \cite[S.10]{Lomont04}
+
+
+\begin{definition}[Nebenklassen]
+    Sei $G$ eine Gruppe, $H\leq G$ eine Untergruppe und $a\in G$. Die Menge $aH=\{ah\mid h\in H\}$ bezeichnet man als Linksnebenklasse und die Menge $ha={ha\mid h \in H}$ als Rechtsnebenklasse von $H$ bezüglich $a$.
+\end{definition}
+Bei additiven Gruppen kann für Nebenklasse auch die Schreibweise $a+H =\{a+h\mid h\in H\}$ verwendet werden. Ist $G$ eine abelsche Gruppe, dann stimmen Links- und Rechtsnebenklassen überein.  Da in dieser Arbeit im Kontext des HSP ausschließlich abelsche Gruppen betrachtet 
+werden, wird im Folgenden lediglich von Nebenklassen gesprochen.
+\begin{definition}[Nebenklassentrennende Funktion]
+    Sei $G$ eine Gruppe, $H\leq G$ eine Untergruppe, $X$ eine endliche Menge. Eine Funktion $f:G\rightarrow X$ separiert die Nebenklasse von $H$, wenn für alle $g_1,g_2\in G$ gilt
+    \[
+    f(g_1)=f(g_2)\iff g_1H=g_2H.
+    \] 
+    Die Funktion $f$ versteckt also die Untergruppe $H$.
+\end{definition}
+\begin{example}
+    Seien $G=\mathbb{Z}_6$ und $H={0,3}$ gegeben. Die Nebenklasse von $H$ in $G$ sind \(H=\{0,3\},1+H=\{1,4\},2+H=\{2,5\}\). Die Funktion $f:\mathbb{Z}_6\longrightarrow \mathbb{Z}_3, x\longmapsto x\bmod 3$ separiert die Nebenklassen von $H$, da gilt
+    \[
+    f(0)=f(3)=0,\quad f(1)=f(4)=1, \quad f(2)=f(5)=2.
+    \]
+    Die Struktur der Untergruppe $H$ ist somit indirekt durch die Funktionswerte von $f$ charakterisiert, ohne dass $H$ explizit gegeben sein muss.
+\end{example}
+\begin{definition}[Hidden Subgroup Problem (HSP)]
+    Sei $G$ eine Gruppe, $X$ eine endliche Menge und $f\colon G\rightarrow X$ eine Funktion, sodass eine Untergruppe $H<G$ exestiert, die $f$ in Nebenklassen von $H$ separiert. Das Hidden Subgroup Problem besteht darin, allein anhand von der Auswertung der Funktion $f$ ein Erzeugendensystem der Untergruppe $H$ zu bestimmen.
+\end{definition}
+Handelt es sich bei $G$ um eine abelsche Gruppe, so spricht man vom abelschen Hidden-Subgroup-Problem (AHSP). Für die Lösung des AHSP wird das bereits eingeführt Orakel benötigt. Dabei wird die Funktion $f$ durch das Orakel  $U_f\lvert g\rangle\lvert y\rangle=\lvert g\rangle\lvert y\oplus f(g)\rangle$ auf einem Quantencomputer ausgewertet.
+\begin{remark}
+    Ein klassischer Algorithmus kann für jede endliche Gruppe $G$, die Funktion $f(g)$ für $g\in G$ bestimmen und damit $H$ mit $|G|$-mal anwenden der Funktion berechnen. Ein Quantenalgorithmus soll diese Zeit nun auf einen Algorithmus der Komplexität $\mathcal{O}(\log|G|)$ reduzieren.
+\end{remark}
+
+\subsection{Quanten-Fouriertransformation}
+Eine zentrale Rolle bei der Lösung des Hidden-Subgroup-Problems spielt die Quanten Fouriertransformation. Sie entspricht der diskreten Fouriertransformation auf einem Quantencomputer und ermöglicht es Informationen über die periodische Struktur einer Funktion zu gewinnen.
+
+\begin{definition}[Quantum Fourietransformation (QFT)]
+    Die Quanten-Fouriertransformation ist durch ihre Wirkung auf die Basiszustände $\lvert x\rangle$ mit $x\in\{0,\dots,N-1\}$ gegeben
+    \[
+        \operatorname{QFT}_N\lvert x\rangle=\frac{1}{\sqrt{N}}\sum_{y=0}^{N-1}\exp(\frac{2\pi i xy}{N})\lvert y\rangle.
+    \]
+    Die QFT ist somit auch eine valide unitäre Transformation.
+\end{definition}
+\begin{remark}
+    Die QFT bringt damit genauso wie die Hadamard Transformation den Zustand in eine gleichgewichtige Superposition der Basiszustände. Für $N=2$ enstspricht ihre Matrixform dann 
+    \[
+    \operatorname{QFT}_2
+        =
+        \frac{1}{\sqrt{2}}
+        \begin{pmatrix}
+            1 & 1\\
+            1 & -1
+        \end{pmatrix}
+        =H.
+    \]
+\end{remark}
+
+Es soll nun das Hidden Subgroup Problem mithilfe der QFT gelöst werden. Sei hierzu $G=\mathbb{Z}_N$ eine additive zyklische Gruppe und $f:G\longrightarrow X$ eine Funktion, die die Nebenklassen einer unbekannten Untergruppe $H< G$ separiert. Da jede Untergruppe einer zyklischen Gruppe wieder zyklisch ist (vgl. \cite[S.70, Lemma 5.1]{Karpf24}), exestiert ein Teiler $d>0$, sodass $H=\langle d\rangle$ gilt. Sei $M=|H|$ die Ordnung der Untergruppe, dann gilt wegen dem Satz von Lagrange~\ref{satz:langrange} $M=\frac{N}{d}$ und es gilt für $H=\{0,d,2d,\dots,(M-1)d\}$. 
+\paragraph{Algorithmus}
+Gegeben sind die Gruppe $G$ und ein Quantenorakel $U_f$ zur Auswertung der Funktion $f$. Unbekannt sind die Werte $d$ und $M$. Ziel ist es den Wert $d$ und damit die Untergruppe $H$ zu bestimmen.
+\begin{enumerate}
+    \item Zu Beginn werden zwei Quantenregister im Nullzustand initalisert 
+    \item \[
+        \lvert\psi_0\rangle
+        =\lvert 0\rangle\lvert 0\rangle.
+    \]
+    \item Die QFT wird dann auf das erste Register angewendet, dadurch erhält man eine gleichgewichtige Superposition aller Element von $G$
+    \[
+        \lvert\psi_1\rangle
+        =
+        \frac{1}{\sqrt{N}}
+        \sum_{x=0}^{N-1}
+        \lvert x\rangle\lvert 0\rangle.
+    \]
+    \item Anschließend wird die Funktion $f$ mithilfe des Orakels $U_f$ auf das zweite Register angwendet, es ergibt sich dann der Zustand
+     \[
+        \lvert\psi_2\rangle
+        =
+        \frac{1}{\sqrt{N}}
+        \sum_{x=0}^{N-1}
+        \lvert x\rangle\lvert f(x)\rangle.
+    \]
+    \item Nun wird das zweite Register gemessen, dabei sei $f(x_0)$ der erhaltene Funktionswert. Da $f$ die Nebenklasse separiert bleiben im ersten Register genau die Basiszustände zurück die der Nebenklasse $x_0+H$ entsprechen. Hierbei wird erneut der Beschleinigung durch den Quantenparallelismus deutlich. Als Zustand erhält man dann 
+    \[  
+    \lvert\psi_3\rangle = \frac{1}{\sqrt{M}}\sum_{h\in H}\lvert x_0+h\rangle\lvert f(x)\rangle=\frac{1}{\sqrt{M}}
+        \sum_{s=0}^{M-1}
+        \lvert (x_0+sd)\bmod N\rangle.
+     \]
+     Wobei $s$ die Ordnung von $h$ ist.
+    \item Auf diesem Zustand wird erneut die QFT angwendet. Dann ergibt sich 
+    \begin{align*}
+        \lvert\psi_4\rangle &= \operatorname{QFT}_N \lvert\psi_3\rangle = 
+        \frac{1}{MN} \sum_{s=0}^{M-1}\sum_{k=0}^{N-1}\exp\left(\frac{2\pi i(x_0+sd)k}{N}\right)\lvert k\rangle\\
+        &= \frac{1}{MN} \sum_{s=0}^{M-1}\sum_{k=0}^{N-1}\exp\left(\frac{2\pi i x_0k}{N}\right)\sum_{s=0}^{M-1}\exp\left(\frac{2\pi i sdk}{N}\right)\lvert k\rangle 
+    \end{align*}
+\end{enumerate}
+
+
+
+\textbf{Hier weitermachen}
+
+Es kann nun $\frac{d}{N}=M$ genutzt werden um die geomtriesche Reihe auszuwerten
+\[
+    \sum_{s=0}^{M-1}\exp(\frac{2\pi i sdk}{N})^s =\begin{cases}
+        0\text{ wenn } M\nmid k \\
+        M\text{ wenn } M\mid k
+    \end{cases}
+\]
+Dadurch sind nur noch die Werte von $k$ Vielfache von $M$ wodurch sich die Superposition zu
+\[
+    \lvert \psi_f \rangle=\frac{1}{\sqrt{d}}\sum_{t=0}^{d-1}\exp(\frac{2\pi i j_0tM}{N})\lvert tM\rangle
+\]
+vereinfachen lässt. Misst man nun an dieser Stelle erhält man ein Vielfaches von $M$ in $\{0,M,\dots(d-1)M\}$ mit einer uniformen Wahrscheinlichkeit. Dieses Vorgang muss nur mehrfach wiederholt werden, um verschiedene Vielfache von $M$ zu erhalten. Anschließend muss von diesem das GCD genommen werden um $M$ mit hoher Wahrscheinlichkeit zu erhalten. \textbf{Eventuell noch Komplexität hinzufügen Wang S.11}
+\cite[S.10--12]{Lomont04}
+
+
+Die Fast Fourier Transform (FFT) reduziert Zeit von $O(n^2)$ zu $O(n\log n)$. Mehr Infos zu QFT gibt es unter \cite{Ekert96}.
+
+
+\textbf{Der Hidden Subgroup Algorithm, Zyklischer Fall}
+Sei $G=\mathbb{Z}_N$ für $N\geq 1$ eine Gruppe und eine Quantenblackbox der die Funktion $f:\lvert x\rangle\lvert y\rangle \rightarrow \lvert x \rangle \lvert f(x)\oplus y\rangle$ in konstanter Zeit auswertet gegeben. $f$ ist konstant in einer Untergruppe $H=\langle d\rangle$ von $G$ und ist unterschiedlich in Nebenklassen von $H$. Es soll dann der Integer $d$ in der Zeit $\mathrm{O}(\log^2 N)$ mit mindestens Wahrscheinlichkeit $\frac{3}{4}$ gefunden werden und maximal $O((\log N)^k)$ Qubits verwendet.
+
+
+\textbf{Der generelle Fall für abelsche Gruppen}
+\begin{theorem}
+    Jede endliche abelsche Gruppe $G$ besteht aus einer direkten Summe von zyklischen Gruppen. (Ist schon im vorherhigen Kapitel)
+\end{theorem}
+\begin{theorem}[Cheun, Mosca]
+    Sei eine endliche abelsche black-box Gruppe $G$ gegeben. Die Zerlegung von $G$ in eine direkte Summe von zyklischen Gruppen von Primzahl Ordnung kann in polyomialzeit auf einem Quantencomputer berechnet werden.
+\end{theorem}
+\begin{proof}
+    Hier Steht als Quelle Watrous: Quantum algorithms for solvable groups, Proceedings of the 33rd ACM Symposium
+    on Theory of Computing, 2001, pp. 60--67.
+\end{proof}
+Es gibt einen effizienten Algorithmus in um für $G\simeq \mathbb{Z}_{N_1}\oplus \mathbb{Z}_{N_2}\oplus \dots \mathbb{Z}_{N_k}$ die $N_i$ zu finden. Was bei eienm klassichen PC nicht bekannt ist, es kann aber effizient in diesem gerechnet werden.
+
+Sei $G\simeq \mathbb{Z}_{N_1}\oplus \mathbb{Z}_{N_2}\oplus \dots \mathbb{Z}_{N_k}$ eine endliche additive abelsche Gruppe und angenommen man hat eine Funktion $f: G\rightarrow X$ mit $X$ ist eine endliche Menge, dann exestiert eine Untergruppe $H<G$, sodass $f$ Nebenklassen von $H$ aufteilt. Die Elemente von $G$ werden als Tupel $g=(g_1,\dots,g_k)$ mit $g_j$ ist ein Integer $\bmod N_j$ oder in $\{0,1\dots,N_j-1\}$. Es wird $-g$ als das Additivinverse verwendet von $G$.
+\begin{definition}
+    Ein Charakter einer Gruppe $G$ ist ein Gruppenhomorphismus
+    \[
+        \chi:G\rightarrow \mathbb{C}^*.
+    \]
+    Es gilt dann $\chi(g_1+g_2)=\chi(g_1)\cdot\chi(g_2)$.
+\end{definition}
+\begin{definition}
+    Sei $G$ eine endliche abelsche Gruppe. Die Menge aller Charaktere von $G$
+    \[
+        \widehat{G}=\operatorname{Hom}(G,\mathbb{C}^*)
+    \]
+    bildet bezüglich der punktweisen Addition eine abelsche Gruppe die als Charaktergruppe oder Dualgruppe von $G$ bezeichnet wird.
+\end{definition}
+\cite[S. 583]{Scherer19}
+Eventuell noch SCherer Theorem F.36 ergänzen
+
+Durch Charaktere werden zyklische Gruppen auf endliche abelsche Gruppen verallgemeinert (überführt additive Gruppenstruktur in multiplikative Struktur komplexer Zahlen)
+Sei $\chi:G\rightarrow\mathbb{C}^*$ ist ein Charakter, $\beta_1=(1,0,0,\dots,0)\in G,\beta_2=(0,1,0,0,\dots,0)\in G,\dots\beta_k=(0,0,\dots,0,1)\in G$. Dann gilt für jedes Element $g=(g_1,g_2,\dots,g_k)$
+\[
+    \chi(g)=\chi\left(\sum_{j=1}^{k}g_j\beta_j\right)=\prod_{j=1}^{k}\chi(\beta_j)^{g_j},
+\]
+damit ist $\chi$ komplett durch die Werte von $\beta_j$ definiert. Da $\beta_j$ die Ordnung $N_j$ hat, muss $\chi(\beta_j)$ eine Ordnung die $N_j$. Dann muss gelten $\chi(\beta_j)=\omega_{N_j}^{h_j}$ für $h_j\in\mathbb{Z}$, wobei $\omega_N$ die $N$-te primitive Einheitswurzel ist. Es ist hierbei ausreichend $h_j\in\{0,1,\dots,N_j-1\}$ da die Werte der Einheitswurzel peridodisch sind und daher kann jeder Charakter $\chi$ durch eine Tupel $(h_1,h_2,\dots,h_k)$ bestimmt werden. Dadurch kann jeder Charakter $\chi$ durch ein Element von $G$ bezeichnet werden. Es gilt dann für jedes $g\in G$, dass
+\[
+    \chi_g:G\rightarrow \mathbb{C}^*,h\mapsto\prod_{j=1}^{k}\omega_{N_j}^{g_j h_j},\quad h\in G.
+\]
+Aus der Definition folgt, dass für alle $g,h\in G$ gilt
+\[
+    \chi_g(h)=\chi_h(g) \quad\text{und}\quad \chi_g(-h)=\frac{1}{\chi_g(h)}
+\]
+Es ist dann $\chi(G)$ die Menge aller solcher Homorphismen, die eine Gruppe mit der Operation $\chi_{g_1},\chi_{g_2}=\chi_{g_1+g_2}$ und Identität $\chi_e$.
+\begin{theorem}\label{theo:chi-isomorph}
+    Für jede endliche abelsche Gruppe $G$ ist $\chi(G)\simeq G$.
+\end{theorem}
+\begin{proof}
+    In \cite[S.18, Theorem 3.7]{Lomont04}
+\end{proof}
+
+\begin{theorem}\label{theo:char-ident}
+    Sei $G$ eine endliche abelsche Gruppe und $\chi\in\chi(G)$ ein Charakter und $\chi_e: G\rightarrow 1$ die Identität des Charakters. Dann gilt
+    \[
+        \sum_{g\in G}\chi(g)=\begin{cases*}
+            |G|\quad \text{wenn }\chi=\chi_e \\
+            0\quad \text{wenn }\chi\neq \chi_e.
+        \end{cases*}
+    \]
+\end{theorem}
+\begin{proof}
+    Nach dem Struktursatz~\ref{theo:struktursatz}~\ref{theo:struktursatz} kann die Gruppe in direkte Summe aufgeteilt werden, sodass gilt $G\simeq \mathbb{Z}_{N_1}\oplus\dots\oplus\mathbb{Z}_{N_k}$. Mit Theorem~\ref{theo:chi-isomorph} gilt für $h=(h_1,\dots,h_k)\in G$
+    \begin{align*}
+        \sum_{g\in G}\chi_h(g)
+         & =\sum_{g_1=0}\sum_{g_1=0}^{N_1-1}\dots\sum_{g_k=0}^{N_k-1}
+        \prod_{j=1}^{k}\omega_{N_j}^{h_j g_j}                         \\
+         & = \prod_{j=1}^{k}
+        \left(\sum_{g_j=0}^{N_j-1}
+        \left(\omega_{N_j}^{h_j}\right)^{g_j}\right).
+    \end{align*}
+    Wenn $\chi_h\neq \chi_e$ ist, dann existiert mindestens ein  $j\in\{1,\dots,k\}$ mit $\omega_{N_j}^{h_j}\neq 1$, da sonst für alle $\chi_h=1=\chi_e$ gelten würde. Da für die Einheitswurzel ${\left(\omega_{N_j}^{h_j}\right)}^{N_j}= {\left(\omega_{N_j}^{N_j}\right)}^{h_j}=1$ gilt, folgt mit der geometrischen Summenformel
+    \[
+        \sum_{g_j=0}^{N_j-1}{\left(\omega_{N_j}^{h_j}\right)}^{g_j}=\frac{1-{\left(\omega_{N_j}^{h_j}\right)}^{N_j}}{1-\omega_{N_j}^{h_j}}=0.
+    \]
+    Dadurch verschwindet das gesamte Produkt und es gilt $\sum_{g\in G}\chi_h(g)=0$. Wenn $\chi_h=\chi_e$, dann ist $\chi_h(g)=1$ für alle $g\in G$ und damit $\sum_{g\in G}\chi_h(g)=|G|$.
+\end{proof}
+\cite[S.19]{Lomont04}
+Im endlichen abelschen Fall ist eventuell nicht nur ein Generator wie bei einer zyklischen Gruppe und daher werden orthogonale Elemente benötigt. Für jede Untermenge $X\subseteq G$ heißt ein Element $h\in G$ orthogonal zu $X$, wenn $\chi_h(x)=1$ für alle $x\in X$ gilt. Dann kann man für die Untergruppe $H<G$ eine orthogonale Untergruppe 
+\[
+H^\perp=\{\chi\in\widehat G\mid \chi(h)=1\;\forall h\in H\}
+\]
+definieren, die alle Elemente aus $G$ enthält die orthogonal zu $H$ sind. Für die Identität $e\in G$ gilt $\chi_e(g)=1$ für alle $g\in G$ und damit ist die Identität in $H^\perp$. Für $a,b\in H^\perp$ und für ein $h\in H$ gilt $\chi_h(a-b)=\chi_h(a)/\chi_h(b)=1$ und damit $a-b\in H^\perp$ und damit ist $H^\perp$ eine Untergruppe von $G$.
+\cite[S.18]{Lomont04}
+\begin{theorem}\label{theo:isomorph-grup-selbe-ordnung}
+    Es gilt dann $G/H\simeq H^\perp$ und $H^{\perp\perp}=H$.
+\end{theorem}
+\begin{proof}
+    \cite[S.19]{Lomont04}, etwas länger
+\end{proof}
+
+\begin{corollary}
+    Die Dualgruppe $\hat{G}$ der endlichen abelschen Gruppe $G$ erfüllt \(|\hat{G}|=|G|\).
+\end{corollary}
+\begin{proof}
+    \cite[S. 586]{Scherer19} sehr kurz noch ergänzen
+\end{proof}
+\begin{lemma}\label{lem:h-orth-sub}
+    Sei $H$ eine Untergruppe der abelschen Gruppe $G$. Dann ist
+    \[
+        H^{\perp}=\{\chi\in \widehat{G}|H\subset \operatorname{ker}(\chi)\}
+    \]
+    eine Untergruppe $\widehat{G}$.
+\end{lemma}
+\begin{proof}
+    Beweis sehr kurz in \cite[S.587]{Scherer19}.
+\end{proof}
+\textbf{Hier noch alles von dem Fragezeichen ergänzen}
+\subsection{Die generelle abelsche Gruppen QFT}
+Die QFT gibt Vielfache des Generators der orthogonalen Untergruppe $H^\perp$ zurück. Es werden nun drei Quantenoperationen über der Gruppe $G$ definiert.
+\begin{align*}
+    \text{Die Fourier Transformation über G:} \operatorname{QFT}_G & =\frac{1}{\sqrt{|G|}}\sum_{g,h\in G}\chi_g(h)\lvert g\rangle \langle h\rvert \\
+    \text{Der Translations Operator:}\tau_t                        & =\sum_{g\in G}\lvert t+g\rangle \langle g\rvert                              \\
+    \text{Phasenverschiebungsoperator:}\phi_h                      & =\sum_{g\in G}\chi_g(h)\lvert g\rangle \langle g\rvert.
+\end{align*}
+Für eine zyklische Gruppe $G=\mathbb{Z}_N$ ist die Fouriertransformation immer noch genau gleich wie vorher, da $\chi_h(g)=\exp(\frac{2\pi i h g}{N})$ gilt.
+Als Erstes muss überprüft werden, dass die Fouriertransformation auch eine Untergruppe $H$ auf ihrer orthogonalen Untergruppe $H^\perp$ abbildet.
+\begin{theorem}\label{theo:qft-H}
+    Für eine Gruppe $G$ mit Untergruppe $H$ gilt
+    \[
+        \operatorname{QFT}_G\lvert H\rangle=\lvert H^\perp\rangle
+    \]
+\end{theorem}
+\begin{proof}
+    Es gilt für wegen der Definition einer Untergruppe $\lvert H\rangle =\frac{1}{\sqrt{|H|}}\sum_{h\in H}\lvert h\rangle$. Seien $|G|=N$ und $|H|=M$, dann gilt
+    \begin{align*}
+        \operatorname{QFT}_G\lvert H\rangle & = \frac{1}{\sqrt{N}}\sum_{g,h'\in G}\chi_g(h')\lvert g\rangle \langle h'\rvert\frac{1}{\sqrt{|h|}}\sum_{h\in H}\lvert h\rangle \\
+                                            & = \frac{1}{\sqrt{NM}}\sum_{g,h'\in G, h\in H}\chi_g(h')\lvert g \rangle \langle h'\mid \rangle                                 \\
+                                            & =\frac{1}{\sqrt{NM}}\sum_{g\in G,h\in H}\chi_g(h)\lvert g\rangle                                                               \\
+                                            & = \frac{1}{NM}\sum_{g\in G}\left(\sum_{h\in H}\chi_g(h)\right)\lvert g\rangle.
+    \end{align*}
+    Denn es gilt für $\langle h\mid h'\rangle=\begin{cases*}
+            1,\quad h=h', \\
+            0,\quad h'\neq h,
+        \end{cases*}$ also bleiben nur die $h$ erhalten für die $h=h'$ in der Summe gilt. Es ist $\sum_{h\in H}\chi_g(h)$ der Koeffizient des Vektors $\lvert g\rangle$. Dann ist $\chi_g$ der Charakter von $G$, auch ein Charakter von $H$, dann gilt mit Theorem~\ref{theo:char-ident}
+    \[
+        \sum_{g\in G}\chi(g)=\begin{cases*}
+            |H|\quad \text{wenn }\chi=\chi_e \\
+            0\quad \text{wenn }\chi\neq \chi_e.
+        \end{cases*}
+    \]
+    $\chi_g$ ist genau dann die Identität, wenn für $H$ gilt $\chi_g(h)=1$ für alle $h\in H$ und damit auch $g\in H^{\perp}$. Dann folgt für die Gleichung
+    \[
+        \frac{1}{\sqrt{NM}}\sum_{g\in H^\perp}|H|\lvert g\rangle = \frac{M}{\sqrt{NM}}\sum_{g\in H^\perp}\lvert g\rangle = \lvert H^\perp\rangle.
+    \]
+    Denn es gilt mit Lemma~\ref{theo:isomorph-grup-selbe-ordnung} $G/H\simeq H^{\perp}$ und da isomorphe Gruppen(eventuell noch definieren) die selbe Ordnung haben gilt $|G/H|=|H^\perp$. Mit dem Satz von Lagrange(auch noch definieren) gilt dann $|G/H|=\frac{|G|}{|H|}$ und damit für den Kehrwert $\frac{M}{N}=\frac{1}{|H^\perp|}$.
+\end{proof}
+\cite[S. 20--21]{Lomont04}
+
+\begin{theorem}\label{theo:kom-gesetz-g-operatoren}
+    Für jedes $h,t\in G$ gilt
+    \begin{align*}
+        \chi_h(t)\tau_t\phi_h      & =\phi_h\tau_t                   \\
+        \operatorname{QFT}_G\phi_h & = \tau_{-h}\operatorname{QFT}_G \\
+        \operatorname{QFT}_G\tau_t & = \phi_t\operatorname{QFT}_G
+    \end{align*}
+\end{theorem}
+
+\begin{proof}
+    Es ist die Identität $I=\sum_{a\in G}\lvert a\rangle \langle a\rvert$.
+    \begin{align*}
+        \operatorname{QFT}_G\tau_t
+         & = \left(\frac{1}{\sqrt{|G|}}\sum_{g,h\in G}\chi_g(h)\lvert g\rangle \langle h\rvert\right)\left(\sum_{g'\in G}\lvert t+g'\rangle \langle g'\rvert\right)
+        =\frac{1}{\sqrt{|G|}}\sum_{g,g',h\in G}\chi_g(h)\lvert g\rangle \langle h\mid t+g'\rangle \langle g'\rvert                                                                                \\
+         & = \frac{1}{\sqrt{|G|}}\sum_{g,g'\in G}\chi_g(t+g')\lvert g\rangle\langle g'\rvert
+        = \frac{1}{\sqrt{|G|}}\sum_{g,g'\in G}\chi_g(t)\chi_g(g')\lvert g\rangle \langle g'\rvert                                                                                                 \\
+         & =  \frac{1}{\sqrt{|G|}}\sum_{a,g,g'\in G}\chi_g(t)\chi_g(g')\lvert a\rangle \langle a \rvert \lvert g\rangle \langle g'\rvert
+        = \frac{1}{\sqrt{|G|}}\sum_{a,g,g'\in G}\chi_a(t)\chi_g(g')\lvert a\rangle \langle a \rvert \lvert g\rangle \langle g'\rvert                                                              \\
+         & = \left(\sum_{a\in G}\chi_a(t)\lvert a\rangle\langle a\rvert \right) \left(\frac{1}{|G|}\sum_{g,g'\in G}\chi_g(g')\lvert g\rangle \langle g'\rvert\right) =\phi_t\operatorname{QFT}_G.
+    \end{align*}
+\end{proof}
+Nun hat man alle Hilfsmittel um den Algorithmus durchzuführen.
+\begin{enumerate}
+    \item Es werden zu Beginn zwei Register mit $0$ inialisiert, also $\lvert \psi_0\rangle = \lvert 0\rangle\lvert 0\rangle$. Nun wird die Quanten Fouriertransformation auf das erste Register angwendet
+          \[
+              \lvert \psi_0\rangle \overset{\operatorname{QFT}_G}{\rightarrow}
+              \lvert \psi_1\rangle=\frac{1}{\sqrt{|G|}}\sum_{g\in G}\lvert g\rangle \lvert 0 \rangle,
+          \]
+          wodurch man eine Superposition aller Element von $G$ erhält.
+    \item Nun wird auf das zweite Register die Funktion $f$ angewendet die $G$ in Nebenklassen teilt
+          \[
+              \lvert \psi_1\rangle \overset{f}{\rightarrow} \lvert \psi_2\rangle =
+              \frac{1}{\sqrt{|G|}}\sum_{g\in G}\lvert g\rangle \lvert f(g) \rangle.
+          \]
+          Die Funktion $f$ erlaubt dann wie bisher die Vereinfachung und $\tau_t\lvert H\rangle = \lvert t+H\rangle$
+          \begin{align*}
+              \lvert \psi_2\rangle
+               & = \frac{1}{\sqrt{|T|}}\sum_{t\in T}\lvert t+H\rangle \lvert f(t) \rangle     \\
+               & = \frac{1}{\sqrt{|T|}}\sum_{t\in T}\tau_t\lvert H\rangle \lvert f(t) \rangle
+          \end{align*}
+          wobei $T=\{t_1,\dots, t_m\}$ eine Menge ist, die aus jeder Nebenklasse von $H$ in $G$ genau einen Repräsentanten enthält.
+    \item Nun wendet man die QFT auf das erste Register an und verwendet die Theoreme~\ref{theo:qft-H} und~\ref{theo:kom-gesetz-g-operatoren}
+          \begin{align*}
+              \lvert \psi_2\rangle
+               & \overset{\operatorname{QFT}_G}{\rightarrow}\frac{1}{\sqrt{|T|}}\sum_{t\in T}\operatorname{QFT}_G\tau_t\lvert H\rangle \lvert f(t) \rangle \\
+               & = \frac{1}{\sqrt{|T|}}\sum_{t\in T}\phi_t\operatorname{QFT}_G\lvert H\rangle \lvert f(t) \rangle                                          \\
+               & = \frac{1}{\sqrt{|T|}}\sum_{t\in T}\phi_t\lvert H^{\perp}\rangle \lvert f(t) \rangle
+          \end{align*}
+
+          Aus Theorem~\ref{theo:isomorph-grup-selbe-ordnung} folgt $|T|=|G|/|H|=|H^{\perp}|$. Nach dem Prinzip der deferred measurement können Messungen bei einem Quantensystem sowohl in der mittleren Phase als auch am Ende durchgeführt werden (vgl.Nielsen \& Chuang~\cite[S.186]{Nielsen10}). Die Phase $\phi_t$ beinflusst auch nicht die Amplitude, so kann auch zuerst das zweite Register gemesen werden.
+    \item Es wird nun das erste Register gemesen, dann erhält man ein zufälliges Element von $H^{\perp}$
+\end{enumerate}
+Da $(H^\perp)^\perp=H$ gilt kann man aus einem Erzeugendensystem von $H^\perp$ auch $H$ eindeutig bestimmen. (\textbf{Hier evnetull noch Beweis beziehungsweise Wahrscheinlichkeit ergänzen \cite[Theorem D.1 im Appendix D]{Lomont04}})
+Es wurde also ein Erzeugendensystem $\{g^1,g^2,\dots,g^t\}$ für $H^\perp$ gefunden. Als letzten Schritt des Algorithmus soll hieraus effizient ein Erzeugendensystem für $H$ gefunden werden. Da ${(H^{\perp})}^{\perp}=H$  gilt $h\in H$, genau dann wenn $\chi_h(h_j')=1$ für alle $j=1,2,\dots t$. Sei $d=\operatorname{kgV}{N_1,N_2,\dots,N_k}$ und $\alpha_l=d/N_l$, wodurch $\omega_{N_l}=\omega_d^{\alpha_l}$ ist. Damit ist dann $\chi_h(h_j')=\prod_{l=1}^{k}\omega_d^{\alpha_l h_l g_l^j}=1$, genau dann wenn $\sum_{l=1}^{k}\alpha_l h_l g_l^j\equiv 0 \bmod d$. Um nun Elemente von $H$ zu finden, müssen zufällige Lösungen des Lineares Kongruenzsystem gefunden werden
+\begin{align*}
+    \alpha_1g_1^1X_1+\alpha_2g_2^1X_2+ \cdots +\alpha_k g_k^1X_k    & \equiv 0 \bmod d  \\
+    \alpha_1g_1^2 X_1+\alpha_2g_2^2 X_2+ \cdots +\alpha_k g_k^2 X_k & \equiv 0 \bmod d  \\
+    \dots                                                                               \\
+    \alpha_1g_1^t X_1+\alpha_2g_2^t X_2+ \cdots +\alpha_k g_k^t X_k & \equiv 0 \bmod d.
+\end{align*}
+Wenn man den Algorithmus nun $T=t_1+\lceil\log|G|\rceil$ ausführt, erhält man Elemente $g^1,g^2,\dots,g^T\in H^{\perp}$. Da $H^{\perp}\subseteq G$, erzeugen diese Elemente $H^{\perp}$ mit der Wahrscheinlichkeit $p_1\geq 1-1/2^{t_1}$. Es sollen nun Lösungen aus dem LGS ausgewählt werden um $S=t_2+\lceil \log|G|\rceil$ Samples aus $H$ zu erhalten, dass $H$ mit der Wahrscheinlichkeit $p_2\geq 1-1/2^{t_2}$. Das lineare Kongruenzsystem lässt sich in Matrixform darstellen als $AX\equiv 0 \bmod d$. Nun ist es möglich dieses System effizient mit der Smith-Normalform von $A$ zu lösen \textbf{Noch Quelle ergänzen}. Es ist dann mögliche die Diagonalmatrix $D=UAV$ zu bestimmen. Es kann dann eine Lösung zu $DY\equiv 0\bmod d$ gefunden werden indem man die lineare Kongruenz löst, daraus lässt sich dann $X=VY$ als Lösung des System bestimmen. Dadurch werden Generatoren von $H$ mit mindestens Wahrscheinlichkeit $(1-\frac{1}{2^{t_1}})(1-\frac{1}{2^{t_2}})$. Da sich auch die QFT in ihre direkten Summen zerlegen lässt. Wählt man nun $t_1=t_2=\lceil |G|\rceil +1$ ergibt eine Erfolgswahrscheinlichkeit von $1-\frac{1}{|G|}$. Es können dann $D$ und $V$ in Komplexität $\mathrm{O}(\log|G|\log\log|G|)$ berechnet werden (hängt von Smith-Normalform ab). Dann wir das System $\mathrm{O}((\log|G|)^k)$ und somit ergibt sich ingesamt eine Zeit $\mathrm{O}((\log|G|)^k)$.
+\begin{theorem}
+    Aus Lomont S.23.
+\end{theorem}
+
+
+
+
+\subsection{Woher kommt der Speed-Up}
+\subsection{Wie wird Exponenziert in Quantencomputern}
+\subsection{Aufwandsabschätzung}
+Wie viele Operationen über Grundkörper, je nach Kurvenform unterschiedliche, Einfluss auf Bitlänge, Gegenüberstelleung von verschiednene Arten von ECC
+
+
+Es wurde also gezeigt, dass das Hidden Subgroup Problem auf endlichen abelschen Gruppen unter geeigneten Voraussetzung mithilfe eines Quantencomputers in polynomial Zeit gelöst werden kann. Da es sich bei $E(\mathbb{F}_q)$ und $\operatorname{Jac}_C(\mathbb{F}_q)$ um endliche abelsche Gruppen handelt, kann für diese das diskrete Logarithmus Problem auf ein abelsches Hidden Subgroup Problem reduziert werden. Shor nutzt dabei die gezeigte Methode aus um das DL-Problem zu lösen.
+\section{AHSP für DL-Problem}
+Sei $G$ eine Gruppe und $g\in G$ ein Element endlicher Ordnung $N$, sodass $g^N= e_G$ gilt. Weiter sei $h\in\langle g\rangle$ gegeben. Es soll nun das diskrete Logarithmus Problem gelöst werden $h=g^d$ mit $d\in\{0,\dots,N-1\}$. Es soll dann $d=\log_g(h)$ gefunden werden.
+sodass ein $d\in\mathbb{N}_0$ exestiert mit $h=g^d$. Es soll nun das diskrete Logarithmusproblem auf das abelsche Hidden-Subgroup-Problem aus dem vorherigen Abschnitt zurückgeführt werden. Man betrachtet daher die Gruppe $G'=\mathbb{Z}_N\times \mathbb{Z}_N$ der Ordnung $|G'|=N^2$. Jedes Element von $G'$ besitzt die Form $(\overline{x},\overline{y})$, wobei $\overline{x},\overline{y}$ die jeweilige Restklasse modulo $N$ bezeichnen. Das ermöglicht die Repräsentation jedes Elements von $G'$ als ein Vektor im zugehörigen Hilbertraum
+\[
+    \lvert g\rangle = \lvert\overline{x},\overline{y}\rangle =\lvert x\bmod N\rangle \otimes \lvert y\mod N\rangle.
+\]
+Dann kann man die Abbildung
+\[
+    f:G'\rightarrow \langle g\rangle,(\overline{x},\overline{y})\mapsto h^x g^y
+\]
+definieren. Für das DL-Problem erhält man dann mit $h=g^d$
+\[
+    f(\overline{x},\overline{y})=(g^d)^x g^y=g^{dx+y}\in\langle g\rangle.
+\]
+\cite[S.310--312]{Nielsen10}
+Es soll nun die versteckte Untergruppe gefunden werden. Nach Definition des AHSP gilt für alle $a,b\in G'$ \(f(a)=f(b)\iff a+H=b+H\). Da $G'$ eine abelsche Gruppe ist, gilt mit $b=a+c$
+\[
+    f(a+c)=f(a)\iff c\in H.
+\]
+Zur Bestimmung der versteckten Untergruppe $H$ genügt es somit, alle Elemente $c\in G'$ zu bestimmen, für die $f(a+c)=f(a)$ gilt.
+Es gilt für alle $(\overline{x},\overline{y})\in G'$ und $(\overline{u},\overline{v})\in G'$, dass
+\begin{align*}
+           & f((\bar{x},\bar{y})+(\bar{u},\bar{v}))
+    =f(\bar{x},\bar{y})                             \\
+    \iff\; & f(\overline{x+u},\overline{y+v})
+    =f(\bar{x},\bar{y})                             \\
+    \iff\; & g^{d(x+u)+y+v}=g^{dx+y}                \\
+    \iff\; & g^{du+v}=e_G                           \\
+    \iff\; & du+v\equiv0\pmod N                     \\
+    \iff\; & \bar{v}=\overline{-du}.
+\end{align*}
+Es ist dann $H=\{(\overline{u},\overline{-du})|\overline{u}\in \mathbb{Z}_N\}$ eine Untergruppe von $G'$. Für $u=0$ gilt \((\bar 0,\overline{-0})=e_G\in H\) und damit ist das neutrale Element in $G$. Außerdem sei \((\bar u_1,\overline{-du_1}),(\bar u_2,\overline{-du_2})\in H\), dann gilt
+\begin{align*}
+    (\bar u_1,\overline{-du_1})+_G(\bar u_2,\overline{-du_2})
+     & = (\overline{u_1+u_2},\overline{-du_1+(-du_2)})                \\
+     & = (\overline{(u_1+u_2)\bmod N},\overline{-d(u_1+du_2)\bmod N}) \\
+     & = (\overline{u_1+u_2},\overline{(-d(u_1+u_2))})\in H
+\end{align*}
+und damit abgeschlossen. Außerdem ist mit $(\overline{-u},\overline{du})$ auch das inverse Element zu jedem Element in $H$ enthalten, damit ist $H\leq G$ die verstecke Untergruppe durch $f$. Die jedes $g\in G'$ ist die Nebenklasse $[g]_H$ gegeben durch
+\[
+    [g]_H=\{([x+u]_{N\mathbb{Z}},[y-du]_{N\mathbb{Z}})|[u]_{N\mathbb{Z}}\in\mathbb{Z}_N\}.
+\]
+Dabei gilt $|H|=N$, da es gleich viele Elemente wie $\mathbb{Z}_N$ hat. Der Zustand ist dann gegeben durch
+\[
+    \lvert \psi\rangle =\frac{1}{\sqrt{N}}\sum_{[u]_{N\mathbb{Z}}\in\mathbb{Z}_N}\lvert(x+u)\bmod N\rangle \otimes \lvert (y-du)\bmod N\rangle.
+\]
+Die Charaktere von $G$ sind dann gegeben durch
+\[
+    \chi_{m,n}: G\rightarrow U(1)\quad([x]_{N\mathbb{Z}},[x]_{N\mathbb{Z}}) \mapsto \exp\left(2\pi i \frac{mx+ny}{N}\right),\quad m,n\in\{0,\dots N-1\}.
+\]
+Die Fourier Transformation wird dann zu
+\[
+    \operatorname{QFT}_{G'}=\frac{1}{N^2}\sum_{m,n,v,w\in\{0,\dots,N-1\}}\exp\left(2\pi i\frac{mv+nw}{N}\right)\lvert m\rangle \otimes\lvert n\rangle \langle v\rvert\otimes\langle w\rvert.
+\]
+Aus Lemma~\ref{lem:h-orth-sub} folgt, dass $H^{\perp}=\{\chi\in \widehat{G}|H\subset \operatorname{ker}(\chi)\}$ und damit gilt für $H$
+\begin{align*}
+    \chi_{m,n}\in H & \Leftrightarrow \chi_{m,n}([u]_{N\mathbb{Z}}, [-du]_{N\mathbb{Z}})=1 \\
+                    & \Leftrightarrow e^{2\pi i\frac{mu-ndu}{N}} =1
+                    & \Leftrightarrow m= dn\bmod N.
+\end{align*}
+Daraus folgt, dass $H^{\perp}=\{\chi_{dn\bmod N,n}|{n}_{N\mathbb{Z}}\in\mathbb{Z}_N\}$.
+\cite[S.311--314]{Scherer19}
+\begin{corollary}
+    Es ist dann $H^{\perp}=\langle \chi_d,1\rangle$ mit $d=\log_g(h)<N$.
+\end{corollary}
+\begin{proof}
+    Es wurde eben gezeigt, dass jedes $\chi\in H^{\perp}$ in der Form $\chi_{dn\bmod N,n}$ geschrieben werden. Es gilt dann für solche Charaktere, dass für jedes $([x]_{N\mathbb{Z}},[y]_{N\mathbb{Z}})\in G$ gilt
+    \begin{align*}
+        \chi_{dn\bmod N,n}([x]_{N\mathbb{Z}},[y]_{N\mathbb{Z}})
+         & = e^{2\pi i \frac{((dn)\bmod N)x+ny}{N}}
+        = e^{2\pi i \frac{dnx+ny}{N}}
+        ={(e^{2\pi i \frac{dx+y}{N}})}^n                                               \\
+         & =  {\left(\chi_{dn\bmod N,1}([x]_{N\mathbb{Z}},[y]_{N\mathbb{Z}})\right)}^1 \\
+         & = \chi_{d,1}^n([x]_{N\mathbb{Z}},[y]_{N\mathbb{Z}}).
+    \end{align*}
+
+    Es ist also jedes Element von $H^{\perp}$ ein Exponent von $\chi_{d,1}$, damit folgt $H^{\perp}=\langle\chi_{d,1}\rangle$.
+\end{proof}
+\cite[S.314, 699]{Scherer19}
+Die Fouriertransformation des Zustandes der Nebenklasse $\lvert \psi_{[g]_H}\rangle$ wird für das diskrete Lgoarithmus Problem zu
+\begin{align*}
+    \operatorname{QFT}_G\lvert \psi_{[g]_H}\rangle
+     & = \frac{1}{\sqrt{N}} \sum_{[n]_{N\mathbb{Z}}\in \mathbb{Z}_N}\chi_{dn\bmod N,n}([x]_{N\mathbb{Z}},[y]_{N\mathbb{Z}})\lvert dn\bmod N\rangle \otimes \lvert n\rangle \\
+     & = \frac{1}{\sqrt{N}}\sum_{[n]_{N\mathbb{Z}}\in \mathbb{Z}_N} e^{2\pi i \frac{dnx+ny}{N}}\lvert dn\bmod N\rangle \otimes\lvert n\rangle.
+\end{align*}
+\cite[S.315--317]{Scherer19}

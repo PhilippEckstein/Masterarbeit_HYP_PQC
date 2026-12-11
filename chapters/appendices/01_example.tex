@@ -1,12 +1,252 @@
 % !TeX root = ../../main-german.tex
-\chapter{My first appendix}\label{sec:appendix1}
-%%% ===============================================================================
-
-\lipsum[1]
+\chapter{Mathematisch Grundlagen und Notation}\label{sec:appendix1}
+Grundlegende Kenntnisse der linearen Algebra, der Algebra und der elementaren Zahlentheorie auf Masterniveau werden vorausgesetzt. Hierzu zählen insbesondere die Begriffe Gruppe, Körper, Vektorraum, Homomorphismus, Basis und Erzeugendensystem sowie deren grundlegende Eigenschaften. Weiterführende mathematische Begriffe aus den verschiedenen Bereichen werden im Laufe der Arbeit eingeführt.
 
 
 
-Notationen
+Algebraisch abgeschlossen noch irgendwo definieren. Jede Polynom zerfällt in seine Linearfaktoren.
+Auch in dem Zug eventuell kurz zeigen was Ordnung einer Nullstelle bedeutet. irreduzibel
 
-$\overline{K}$ Algebraischer Abschluss eines Körpers $K$
+$A \subsetneq B \quad$ $A$ ist eine echte Teilmenge von $B$
+$\overline{G}$ ist die conjugierte Form von $G(x,y)=a(x)-b(x)y$ mit $\overline{G}(x,y)=a(x)+b(x)(h(x)+y)$.
+$\deg_x(f)$ ist der Grad des Polynoms $f$ an der Stelle $x$
+
+$(P)$ noch klären ob dass automatisch Divisor bedeutet
+
+Die folgende Übersicht fasst die wichtigsten mathematischen Notationen und Konventionen dieser Arbeit zusammen.
+\begin{longtable}{
+    >{\raggedright\arraybackslash}p{0.25\textwidth}
+    >{\raggedright\arraybackslash}p{0.67\textwidth}
+  }
+
+
+  \multicolumn{2}{l}{\textbf{Allgemeine mathematische Notation}}                                    \\[0.3em]
+  $A \subsetneq B$
+                &
+  $A$ ist eine echte Teilmenge von $B$
+  \\
+  $\varphi(n)$
+                &
+  Eulersche Phi-Funktion
+  \\
+
+  $\#M$
+                &
+  Mächtigkeit einer endlichen Menge $M$
+  \\
+
+  $\simeq$
+                &
+  Isomorphie
+  \\
+  $\gcd$
+                &
+  Größter gemeinsamer Teiler                                                                        \\
+  $\operatorname{kgV}(a,b)$
+                &
+  Kleinstes gemeinsames Vielfaches von $a$ und $b$
+  \\
+  $\mathrm O(f(n))$
+                &
+  Asymptotische obere Schranke für den Aufwand eines Verfahrens und damit auch seine Komplexität
+  \\[0.8em]
+  \multicolumn{2}{l}{\textbf{Gruppen}}                                                              \\[0.3em]
+
+  $G$
+                &
+  Eine endliche abelsche Gruppe
+  \\
+
+  $0_G$
+                &
+  Das neutrale Element einer additiv geschriebenen Gruppe $G$
+  \\
+
+  $|G|$
+                &
+  Die Ordnung der endlichen Gruppe $G$
+  \\
+
+  $\langle P\rangle$
+                &
+  Eine von $P\in G$ erzeugte zyklische Untergruppe
+  \\
+
+  $\operatorname{ord}(P)$
+                &
+  Die Ordnung des Gruppenelements $P\in G$
+  \\
+
+  $\mathbb Z_n^\times$
+                &
+  Die multiplikative Gruppe der Einheiten modulo $n$
+  \\[0.8em]
+
+  \multicolumn{2}{l}{\textbf{Körper und endliche Körper}}                                           \\[0.3em]
+  $K[x]$
+                &
+  Polynomring in der Variablen $x$ über $K$
+  \\
+  $\operatorname{char}(K)$
+                &
+  Charakteristik des Körpers $K$                                                                    \\
+  $\mathbb F_p$ & Primkörper zur Primzahl $p$                                                       \\
+  $\mathbb F_q$ & Endlicher Körper mit $q=p^l$ Elementen, wobei $p$ eine Primzahl und $l\geq 1$ ist \\
+  $\mathbb F_q^\times$ oder $K^\times$
+                &
+  Multiplikative Gruppe zum Körper $\mathbb F_q$ oder $K$
+  \\
+  $\overline{\mathbb F}_q$ oder $\overline{K}$
+                &
+  Der algebraische Abschluss von $\mathbb F_q$ oder $K$
+  \\
+
+  $\mathbb F_{q^m}$
+                &
+  Der Erweiterungskörper von $\mathbb F_q$ mit $q^m$ Elementen
+
+  \\[0.8em]
+
+  \multicolumn{2}{l}{\textbf{Elliptische Kurven}}                                                   \\[0.3em]
+
+  $E(K)$
+                &
+  Die Gruppe der $K$-rationalen Punkte der elliptischen Kurve $E$ einschließlich des Punktes $\mathcal O$
+  \\
+
+  $E(\mathbb F_q)$
+                &
+  Gruppe der rationalen Punkte der elliptischen Kurve $E$ über dem Körper $\mathbb F_q$
+  \\
+
+  $\#E(\mathbb F_q)$
+                &
+  Die Anzahl der Punkte von $E(\mathbb F_q)$
+  \\
+
+  $\mathcal O$
+                &
+  Der Punkt im Unendlichen und neutrales Element der Punktgruppe
+  \\
+
+  $\Delta$
+                &
+  Diskriminante einer elliptischen Kurve
+  \\
+
+  $\operatorname{End}(E)$
+                &
+  Endomorphismenring der elliptischen Kurve $E$
+  \\
+
+  $\deg(\alpha)$
+                &
+  Grad eines Endomorphismus $\alpha$
+  \\[0.8em]
+
+  \multicolumn{2}{l}{\textbf{Frobenius-Endomorphismus und Punktzählung}}                            \\[0.3em]
+
+  $\phi_q$
+                &
+  Frobenius-Endomorphismus,
+  $\phi_q(x,y)=(x^q,y^q)$
+  \\
+
+  $t$
+                &
+  Frobenius-Spur,
+  $t=q+1-\#E(\mathbb F_q)$
+  \\
+
+  $|t|\leq2\sqrt q$
+                &
+  Hasse-Schranke für die Frobenius-Spur
+  \\[0.8em]
+  \multicolumn{2}{l}{\textbf{Hyperelliptische Kurven}}                                              \\[0.3em]
+  $C$
+                &
+  Eine hyperelliptische Kurve
+  \\
+  $\operatorname{Div}^{0}(C)$
+                &
+  Gruppe der Divisoren vom Grad null
+  \\
+
+  $\operatorname{Prin}(C)$
+                &
+  Gruppe der Hauptdivisoren
+  \\
+  $\operatorname{div}(f)$
+                &
+  Der zur rationalen Funktion $f$ gehörende Hauptdivisor
+  \\
+
+  $\operatorname{Pic}(C)$
+                &
+  Divisorklassengruppe der Kurve $C$
+  \\
+  $\operatorname{Jac}(C)$
+                &
+  Jakobische Varietät der Kurve $C$
+  \\
+
+  $\operatorname{Jac}(C)(\mathbb{F}_q)$
+                &
+  Gruppe der $\mathbb{F}_q$-rationalen Punkte
+  der Jakobischen
+  \\
+  $\operatorname{ord}_P(f)$
+                &
+  Ordnung der rationalen Funktion $f$ am Punkt $P$
+  \\
+  $(u,v)$
+                &
+  Mumford-Darstellung einer reduzierten Divisorklasse
+  \\[0.8em]
+  \multicolumn{2}{l}{\textbf{Charaktertheorie und Hidden Subgroup Problem}}
+  \\[0.3em]
+
+  $\widehat{G}$
+                &
+  Charaktergruppe beziehungsweise duale Gruppe von $G$
+  \\
+  $\chi$
+                &
+  Charakter der Gruppe $G$
+  \\
+  $H$
+                &
+  Verborgene Untergruppe von $G$ für das HSP
+  \\
+  $H^\perp$
+                &
+  Zu $H$ orthogonale Untergruppe der Charaktergruppe $\widehat{G}$
+  \\
+  $\operatorname{QFT}_G$
+                &
+  Quanten-Fouriertransformation über der Gruppe $G$
+  \\[0.8em]
+  \multicolumn{2}{l}{\textbf{Quantencomputing}}                                                     \\[0.3em]
+  $\lvert\psi\rangle$
+                &
+  Ket-Vektor in der Dirac-Notation
+  \\
+  $\langle\psi\rvert=\lvert\psi\rangle^\dagger$
+                &
+  Bra-Vektor, der konjugiert transponierte Ket-Vektor
+  \\
+  $\langle\phi\mid\psi\rangle$
+                &
+  Skalarprodukt der Vektoren $\lvert\phi\rangle$
+  und $\lvert\psi\rangle$
+  \\
+  $\otimes$
+                &
+  Tensorprodukt
+  \\
+  $\mathcal{H}$
+                &
+  Hilbertraum
+  \\
+\end{longtable}
 

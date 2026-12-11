@@ -1,0 +1,90 @@
+\chapter{Shors Algorithmus}
+\section{Shors Algorithmus für ECC}
+Es kann die Annahme getroffen werden, dass die Ordnung von $a$ des DL-Problems auf elliptischen Kurven prim und bekannt ist, da dass der Standard für die Kryptografie ist (vgl.~\cite[S.6]{Proos04} oder alternativ NIST/BIS zitieren.).
+
+Sei $E$ eine elliptische Kurve über dem endlichen Körper $\mathbb{F}_p$ mit  $p$ ist eine Primzahl. Sei $P\in E$ ein Punkt mit bekannter Ordnung $n$. Es soll dann der diskrete Logarithmus $Q=rP$ berechnet werden für ein $r\in{1,\dots, n-1}$. Es wird dann die Funktion $f:\mathbb{Z}_n\times \mathbb{Z}_n \longrightarrow E(\mathbb{F}_p), (a,b)\longmapsto aP-bQ=(a-br)P$ betrachtet.
+\cite[S.6]{Proos04}
+
+
+Der Algorithmus nutzt dann drei Quantenregister und läuft dann wie folgt ab
+\begin{enumerate}
+    \item Es werden zuerst die drei benötigten Quantenregister initialisiert
+          \[
+              \lvert \psi_0\rangle = |0,0,\mathcal{O}\rangle.
+          \]
+    \item Nun werden die ersten beiden Register in Superposition über $\lvert a\rangle$ und $\lvert b\rangle$ gebracht.
+          \[
+              \lvert \psi_1\rangle =  \frac{1}{n}\sum_{a=0}^{n-1}\sum_{b=0}^{n-1}|a,b,\mathcal{O}\rangle.
+          \]
+    \item Es wird dann eine Zweierpotenz $q=2^t$ mit $n\leq q<2n$ gewählt. (Wie und warum wird die gewählt)
+    \item Im dritten Register wird die Funktion $f(a,b)=aP-bQ$ berechnet und dadurch erhält man den Zustand dass dritte Register
+          \[
+              \lvert \psi_2\rangle =  \frac{1}{n}\sum_{a=0}^{n-1}\sum_{b=0}^{n-1}|a,b,aP-bQ\rangle.
+          \]
+    \item Es wird dann die QFT auf die ersten beiden Register angewendet und der Zustand $\lvert a,b\rangle$ zu
+          \[
+              \frac{1}{q}\sum_{c=0}^{q-1}\sum_{d=0}^{q-1}\exp\left(\frac{2\pi i bd}{q}\right)\lvert c,d\rangle.
+          \]
+          Dadurch wird der Zustand umgewandelt zu
+          \[
+              \lvert \psi_3\rangle =
+              \frac{1}{nq}\sum_{a,b=0}^{n-1}\sum_{c,d=0}^{q-1}
+              \exp\left(\frac{2\pi i(ac+bd)}{q}(ac+bd)\right)\lvert c,d,aP-bQ\rangle.
+          \]
+          Dieser Zustand ist entagled.
+    \item Nun wird der Zustand des Quantencomputers gemessen. Angenommen dieser Zustand ist
+          \[
+              \lvert c,d,Y\rangle
+          \]
+          mit $Y=kP$, dann ist der Quantencomputer in dem Zustand
+          \[
+              \lvert \psi\rangle_f=\frac{1}{nq}\lvert c\rangle\lvert d\rangle\sum_{(a,b), a-rb\equiv k}\exp\left(\frac{2\pi i bd}{q}(ac+bd)\right)\lvert(aP-bQ)\rangle,
+          \]
+          wobei über alle $(a,b)$ summiert wird, sodass $a-br\equiv k\bmod n$ gilt.
+\end{enumerate}
+\cite[S.9]{Proos04} Modifikation von Proos mit $2^n$ Ordnung
+\cite[S.21]{EicherOpoku97}
+Eucher und S.21
+
+
+
+Nach Zalka und Proos braucht ein Quantencomputer $\mathcal{O}(n)$ Qubits und $\mathcal{O}(n^3)$ Toffoli-Gatter, wobei $n$ die Bitlänge darstellt.\cite[S.2]{Huang25} \textbf{Nocha us Proos und Zalka rausziehen}
+
+Sei $E$ eine elliptische Kurve über dem Körper $\mathbb{F}_q$ mit $E:y^2=x^3+ax+b$ (kann auch allgemeine Weierstraßgleichung haben). Wähle nun einen Punkt $P$ mit Ordnung $r$ und einen Punkt $Q$, sodass gilt
+\[
+    Q=kP.
+\]
+Da $E(\mathbb{F}_q)$ eine endliche abelsche Gruppe ist, gilt $P+Q=Q+P$. Es wird nun die Gruppe $G=\mathbb{Z}_r\times \mathbb{Z}_r$ betrachtet. Jedes Element aus dieser Gruppe ist ein Paar $(a,b)$ mit $a,b\in\mathbb{Z}_r$.
+
+Es wird eine Abbildung definiert $f:\mathbb{Z}_r\times \mathbb{Z}_r
+    \longrightarrow E(\mathbb{F}_q), (a,b)\longmapsto aP+BQ$.
+
+Da $Q=kP$ gilt erhält man $f(a,b)=(a+bk)P$, diese Abbildung liefert genau dann den neutralen Punkt, also $f(a,b)=\mathcal{O}$, wenn
+\[
+    a+bk\equiv 0 \bmod r
+\]
+gilt. Modulo r wird gerechnet, da $P$ die Ordnung $r$ hat und es sich somit ab $r$ wiederholt. Daraus kann man den Kern ableiten
+\[
+    H=\ker(f)=\{(-bk,b)\mid b\in \mathbb{Z}_r\}.
+\]
+Diese Untergruppe enthält die gesuchten Informationen über $k$. Graphisch noch darstellen wie das aussehen könnte.
+
+Shors Algorithmus nutzt nun Quantenparallelität, Gruppenauswertung und die QFT, um Informationen über die versteckte Untergruppe zu erhalten. Daraus lässt sich dann $k$ bestimmen.
+
+\subsection{Sicherheit nach Shor}
+In \cite[S.323]{Scherer19} Beispiel für ECDSA auf Bitcoin und dann Vergleich von klassischem PC und Quantencomputer.
+\section{Shors-Algorithmus auf Hyperelliptischen Kurven}
+Wird analog zu Quanten Fourier auf ECC formuliert nur dieses mal wird die Abbildung
+\[
+    f: \mathbb{Z}_r^2 \longrightarrow \operatorname{Jac}_C(\mathbb{F}_q), \quad (a,b)\longmapsto a[D_1]+b[D_2]
+\]
+verwendet mit \([D_2]=k[D_1]\). Kern ist dann genau gleich und Hidden-Subgroup-Reduktion kann genauso durchgeführt werden.
+Piere Gaudrys Index Calculus Attack erste Möglichkeit das DL-Problem auf dem Jacobian einer hyperelliptischen Kurven von kleinen Geschlecht über einem endlichen Körper schneller als $\sqrt{n}$ mit $n$ Ordnung von der Gruppe. \cite[S.75]{Theriault03}
+HCDLP über binären Körper zu lösen benötigt weniger Ressourcen als HCDLP über allgemeinen endlichen Körpern zu lösen.\cite[S.1]{Huang25}
+
+
+
+Folgende Paper 
+
+Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities:
+Resource Estimates and Mitigations
